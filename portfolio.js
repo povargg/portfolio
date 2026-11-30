@@ -258,7 +258,8 @@
   const expandedSkill = skillDialog.querySelector(".skill-expanded");
   const skillFlight = skillDialog.querySelector(".skill-flight");
   const flightSource = skillFlight.querySelector(".skill-flight-source");
-  const skillEmblem = expandedSkill.querySelector(".skill-emblem");
+  const skillEmblem = expandedSkill.querySelector(".skill-emblem use");
+  const skillDetailLayout = expandedSkill.querySelector(".skill-detail-layout");
   const skillNotes = skillDialog.querySelectorAll("[data-skill-details]");
   let returnFocus;
   let flight;
@@ -345,13 +346,12 @@
     returnFocus = card.contains(document.activeElement) ? document.activeElement : card.querySelector(".skill-enlarge");
     skillDialogTitle.textContent = card.querySelector("h3").textContent;
     skillFlight.style.setProperty("--card-accent", getComputedStyle(card).getPropertyValue("--card-accent"));
-    for (const note of skillNotes) {
-      note.hidden = note.dataset.skillDetails !== card.dataset.skill;
-      if (!note.hidden) skillEmblem.textContent = note.dataset.emblem;
-    }
+    skillEmblem.setAttribute("href", card.querySelector(".skill-icon use").getAttribute("href"));
+    for (const note of skillNotes) note.hidden = note.dataset.skillDetails !== card.dataset.skill;
     root.classList.add("skill-open");
     card.classList.add("is-zoom-source");
     skillDialog.showModal();
+    skillDetailLayout.scrollTop = 0;
     requestAnimationFrame(() => {
       if (skillDialog.open && !leavingSkill) skillDialog.classList.add("is-shaded");
     });

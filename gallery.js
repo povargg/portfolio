@@ -49,7 +49,6 @@ const portfolioGallery = (() => {
     const arrows = [...gallery.querySelectorAll("[data-gallery-step]")];
     const position = gallery.querySelector("[data-gallery-position]");
     const caption = gallery.querySelector("[data-current-slide]");
-    const captionLabel = gallery.querySelector("[data-caption-label]");
     let displayed = Math.max(0, slides.findIndex((slide) => slide.dataset.slide === image.dataset.image));
     let requested = displayed;
     let request = 0;
@@ -60,7 +59,7 @@ const portfolioGallery = (() => {
       const name = label(index);
       return {
         file: slides[index].dataset.slide,
-        alt: captionLabel ? captionLabel.textContent.trim() + " · " + name : name,
+        alt: name,
         position: (index + 1) + " / " + slides.length,
       };
     }
@@ -204,6 +203,7 @@ const portfolioGallery = (() => {
       caption.hidden = carousel?.hasCaption === false;
       caption.textContent = caption.hidden ? "" : shot.alt;
       position.textContent = carousel?.navigable ? shot.position : "";
+      caption.parentElement.hidden = caption.hidden && !carousel?.navigable;
     }
 
     function zoom() {

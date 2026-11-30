@@ -42,15 +42,15 @@ const portfolioIntroStory = (() => {
     const portrait = copy.querySelector(".portrait-reveal");
     portrait.querySelector(".portrait-model")?.remove();
     portrait.classList.remove("has-portrait-roll", "roll-closed");
-    const complete = copy.querySelector("[data-i18n=intro]");
+    const complete = bio.querySelector("template").content.firstElementChild.cloneNode(true);
     const typewriter = document.createElement("div");
     typewriter.className = "intro-typewriter";
     complete.className = "intro-type-measure";
-    complete.before(typewriter);
     const typed = document.createElement("p");
     typed.className = "intro-typed";
     typed.setAttribute("aria-hidden", "true");
     typewriter.append(complete, typed);
+    copy.querySelector(".about-copy").replaceChildren(typewriter);
     bio.append(copy);
 
     const scenes = [

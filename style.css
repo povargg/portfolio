@@ -853,6 +853,33 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   margin-top: 0.85rem;
 }
 
+.feature h3 + .project-description {
+  margin-top: 0.85rem;
+}
+
+.project-description-details > summary {
+  width: fit-content;
+  margin-top: 0.25rem;
+  color: var(--link);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.project-description-details > summary:hover {
+  text-decoration: underline;
+}
+
+.project-description-full {
+  margin-top: 0.6rem;
+}
+
+.project-description:has(> .project-description-details[open]) > .project-description-preview,
+.project-description-details[open] .project-description-show,
+.project-description-details:not([open]) .project-description-hide {
+  display: none;
+}
+
 .feature p:not(.eyebrow), .background-panel p {
   color: var(--muted);
 }
@@ -1222,7 +1249,7 @@ figcaption {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
 }
 
@@ -1533,9 +1560,9 @@ figcaption {
   }
 }
 
-@media (min-width: 30.01rem) and (max-width: 58rem) {
-  .skills-grid .skill-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+@media (min-width: 76rem) {
+  .skills-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

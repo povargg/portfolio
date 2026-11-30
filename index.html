@@ -47,7 +47,9 @@
             <p class="intro-name">Taras Shybaiev</p>
           </div>
         </div>
-        <div class="intro-about"></div>
+        <div class="intro-about">
+          <template><p data-i18n="intro">Hallo, ich bin Taras und 19 Jahre alt. Mich interessiert, wie Software funktioniert und wie man sich einen Rechner so einrichtet, dass er zur eigenen Arbeitsweise passt. Auf dieser Seite gibt es dazu Apps für Windows, Linux-Konfigurationen, Webseiten und ein Minecraft-Modpack.</p></template>
+        </div>
       </div>
       <div class="intro-scenes"></div>
       <div class="intro-actions">
@@ -172,7 +174,7 @@
 
   <main id="inhalt" class="wrap" tabindex="-1">
     <section id="ueber-mich" class="hero" aria-labelledby="name">
-      <h1 id="name" data-i18n="welcome">Willkommen</h1>
+      <h1 id="name" data-i18n="aboutGreeting">Willkommen</h1>
       <p class="hero-name">Taras Shybaiev</p>
       <div class="about-row">
         <details class="portrait-reveal">
@@ -181,7 +183,7 @@
           </summary>
         </details>
         <div class="about-copy">
-          <p data-i18n="intro">Hallo, ich bin Taras und 19 Jahre alt. Mich interessiert, wie Software funktioniert und wie man sich einen Rechner so einrichtet, dass er zur eigenen Arbeitsweise passt. Auf dieser Seite gibt es dazu Apps für Windows, Linux-Konfigurationen, Webseiten und ein Minecraft-Modpack.</p>
+          <p data-i18n="aboutBio">Ich begrüße euch alle, ob ihr euch zufällig dazu entschlossen habt, diese Website zu besuchen, oder ob ich sie mit euch geteilt habe. Ich bin Taras und 19 Jahre alt. Computer und alles, was damit zusammenhängt, haben mich mein ganzes Leben lang interessiert, schon seit meiner frühesten Kindheit. Anfangs war es nur ein Hobby, aber später, vor etwa 7 Jahren, beschloss ich, eine Entscheidung zu treffen, von der ich danach nie wieder abgewichen bin. Ich entschied mich, mit dem Programmieren anzufangen. Zunächst fing ich mit Webdesign an und versuchte, Websites zu programmieren. Außerdem versuchte ich mich an der Spieleentwicklung in Unity mit C#, lernte Java und probierte, kleinere Projekte für Minecraft umzusetzen. Dazu gehörten bereits 2021 die Übersetzung des Plugins Brewery ins Ukrainische und dessen Erweiterung. Später versuchte ich mich daran, Modpacks zu erstellen und Konflikte zwischen Mods zu lösen. Beim Programmierenlernen entdeckte ich auch Linux. Dort erfuhr ich, dass man Systeme individuell anpassen und für sich selbst weiterentwickeln kann. Danach habe ich lange Zeit damit verbracht, mich mit Linux zu beschäftigen, ungefähr von 2024 bis heute. Darüber hinaus gibt es noch vieles, von dem es sich zu erzählen lohnt. Genau dafür gibt es diese Website. Leider sind nicht alle Projekte erhalten geblieben, an denen ich im Laufe meines Lebens gearbeitet habe. Deshalb wird ab jetzt alles Wichtige hier landen.</p>
         </div>
       </div>
 
@@ -221,8 +223,19 @@
               <p class="eyebrow">Windows · C++17 · DirectX</p>
             </div>
             <h3 id="windows-titel">Ultimate Desktop Effects</h3>
-            <p data-i18n="windowsDescription">Ich habe Schnee, Regen, fallende Blätter und Halloween in einer App für Windows 10 und 11 zusammengebracht. Schnee bleibt auf Fenstern liegen, Regen sammelt sich an der Taskleiste und im Halloween-Modus seilen sich Pixelspinnen ab. Jeder Effekt hat eigene Einstellungen. Der Wechsel ist direkt über das Menü im Infobereich möglich.</p>
-            <p><span data-i18n="windowsCredit">Die Effekte für Regen, Blätter und Halloween habe ich entwickelt. Das Windows-Overlay und der ursprüngliche Schneeeffekt basieren auf</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">LayerSnow von flipkips</a>.</p>
+            <div class="project-description">
+              <p class="project-description-preview" data-i18n="windowsDescriptionPreview">Diese Anwendung entstand fast aus Zufall. Es war meine erste Herausforderung bei der Entwicklung einer Anwendung und nicht bloß einer Website. Die Hauptfunktion der Anwendung, die sich schon aus ihrem Namen ergibt, besteht einfach darin, Effekte mit fallendem Schnee, Regen und Laub sowie Halloween-Süßigkeiten mit Spinnen auf den Desktop zu bringen. Jeder Effekt hat eine eigene Physik…</p>
+              <details class="project-description-details">
+                <summary>
+                  <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                  <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                </summary>
+                <div class="project-description-full">
+                  <p data-i18n="windowsDescription">Diese Anwendung entstand fast aus Zufall. Es war meine erste Herausforderung bei der Entwicklung einer Anwendung und nicht bloß einer Website. Die Hauptfunktion der Anwendung, die sich schon aus ihrem Namen ergibt, besteht einfach darin, Effekte mit fallendem Schnee, Regen und Laub sowie Halloween-Süßigkeiten mit Spinnen auf den Desktop zu bringen. Jeder Effekt hat eine eigene Physik, sodass sich alles ansammeln und herunterfallen kann. Die Partikel können sich sowohl auf den Oberkanten der Fenster als auch unten auf der Taskleiste ansammeln. Die Anwendung bietet sehr viele Einstellungen und Möglichkeiten, alles an die eigenen Bedürfnisse anzupassen. Das Hauptziel der Anwendung ist einfach, den Desktop ein wenig zu verschönern und für die passende Stimmung zu sorgen.</p>
+                  <p><span data-i18n="windowsCredit">Bei der Entwicklung der Anwendung habe ich die App</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">Layer Snow von flipkips</a><span data-i18n="windowsCreditEnd"> als Grundlage genommen.</span> <span data-i18n="windowsAvailability">Die Anwendung ist nur für Windows 10 und 11 verfügbar.</span></p>
+                </div>
+              </details>
+            </div>
             <div class="action-row">
               <a class="button button--dark" href="https://github.com/povargg/Ultimate-Desktop-Effects/releases/latest/download/Ultimate-Desktop-Effects-x64.exe" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="windowsDownload">Windows-Download</span>
@@ -235,9 +248,6 @@
                 <img data-image="desktop-snow.webp" width="2408" height="1008" decoding="async" alt="Bildschirmfoto · Schnee">
                 <noscript><img src="assets/compact/desktop-snow.webp" width="1320" height="553" loading="lazy" alt="Bildschirmfoto · Schnee"></noscript>
               </button>
-              <figcaption>
-                <span data-i18n="desktopPreview" data-caption-label>Bildschirmfoto</span> · <span class="effect-caption" data-current-slide aria-live="polite">Schnee</span>
-              </figcaption>
             </figure>
             <div class="effect-controls">
               <label class="visually-hidden" for="desktop-effect" data-i18n="desktopEffect">Effekt für die Vorschau</label>
@@ -263,8 +273,19 @@
               <p class="eyebrow">Windows 11 · Rust · Win32</p>
             </div>
             <h3 id="povardock-titel">PovarDock</h3>
-            <p data-i18n="povardockDescription">Mein Dock mit Tastatur-Launcher für Windows 11. Apps, Dateien und Emojis lassen sich per Tastatur finden. Häufig genutzte Apps können im Dock angeheftet werden, und per Tastenkürzel geht es zum gewünschten virtuellen Desktop. Für die Optik gibt es Farbschemata und Liquid Glass.</p>
-            <p><span data-i18n="povardockCredit">Basiert auf</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="povardockUpstream">Wisp von Sumir Seth</a>.</p>
+            <div class="project-description">
+              <p class="project-description-preview" data-i18n="povardockDescriptionPreview">Das ist eine Dock-App, anders gesagt eine Anwendung, die die Standard-Taskleiste von Windows 11 durch eine bequemere Version ersetzt, die schneller arbeitet und mehr Funktionen bietet. Zu den wichtigsten Neuerungen gegenüber der Standard-Taskleiste gehört der Wechsel zwischen Desktops über…</p>
+              <details class="project-description-details">
+                <summary>
+                  <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                  <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                </summary>
+                <div class="project-description-full">
+                  <p data-i18n="povardockDescription">Das ist eine Dock-App, anders gesagt eine Anwendung, die die Standard-Taskleiste von Windows 11 durch eine bequemere Version ersetzt, die schneller arbeitet und mehr Funktionen bietet. Zu den wichtigsten Neuerungen gegenüber der Standard-Taskleiste gehört der Wechsel zwischen Desktops über eine in den Einstellungen gewählte Taste und eine Ziffer von 1 bis 9 auf der Tastatur. Der Desktopwechsel wurde im Unterschied zur bereits in Windows integrierten Standardfunktion sehr schnell gestaltet und kommt ohne Animation aus. So kann man bequemer und produktiver arbeiten und mehr als einen Desktop nutzen. Außerdem lassen sich Anwendungen mit denselben Tasten, mit denen man zwischen den Desktops wechselt, von einem Desktop auf einen anderen verschieben. Dazu hält man zusätzlich die Umschalttaste (Shift) gedrückt. Darüber hinaus gibt es in der App eine schnelle und bequeme Suche nach Anwendungen auf dem Computer. Anders als die integrierte Suche enthält sie überhaupt nichts Überflüssiges. Und schließlich stehen verschiedene Farbthemen zur Auswahl, damit etwas zu jedem Hintergrundbild passt. Die Anwendung befindet sich noch in einem recht frühen Entwicklungsstadium und kann daher Fehler aufweisen.</p>
+                  <p><span data-i18n="povardockCredit">Auch diese Anwendung habe ich nicht komplett von Grund auf entwickelt. Als Grundlage diente die Anwendung</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="povardockUpstream">Wisp</a>. <span data-i18n="povardockAi">Bei der Entwicklung der Anwendung kam KI zum Einsatz.</span></p>
+                </div>
+              </details>
+            </div>
           </div>
           <a class="button button--dark" href="https://github.com/povargg/PovarDock/releases/latest/download/povardock-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="windowsDownload">Windows-Download</a>
         </article>
@@ -273,16 +294,49 @@
           <header class="chromatical-heading">
             <p class="eyebrow">Minecraft Java Edition · 1.7.10</p>
             <h3 id="chromatical-titel">Chromatical Awakening</h3>
-            <p data-i18n="chromaDescription">ChromatiCraft, Botania, Thaumcraft und Ars Magica 2 teilen sich eine Spielwelt. Auf dem Weg durch Wälder und Dungeons lernt man neue Zauber, löst magische Rätsel und trifft auf Kreaturen wie Minotauren und Drachen.</p>
+            <div class="project-description">
+              <p class="project-description-preview" data-i18n="chromaDescriptionPreview">Dieses Modpack wurde von vielen anderen inspiriert, etwa von Awakening Reforged, «Пробуждение» vom Blogger Lololoshka und von Modpacks auf Basis der Mod Manametal. Die Grundlage des Packs…</p>
+              <details class="project-description-details">
+                <summary>
+                  <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                  <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                </summary>
+                <div class="project-description-full">
+                  <p data-i18n="chromaDescription">Dieses Modpack wurde von vielen anderen inspiriert, etwa von Awakening Reforged, «Пробуждение» vom Blogger Lololoshka und von Modpacks auf Basis der Mod Manametal. Die Grundlage des Packs bilden große Magie-Mods wie ChromatiCraft, Botania, Thaumcraft, Ars Magica 2 und weitere. Das Hauptziel war, diese Mods in den Mittelpunkt zu stellen und so viele Erweiterungen wie möglich hinzuzufügen, um ihre spielerischen Möglichkeiten voll auszuschöpfen. Das Pack enthält auch selbst erstellte Dungeons mit Mobs aus verschiedenen Mods. Auch die gesamte Beute wurde von Hand festgelegt und auf die zentralen Ziele des Packs abgestimmt. In der Welt gibt es eine riesige Zahl von Mobs, Biomen, Dimensionen und Möglichkeiten. Um das Pack durchzuspielen, muss man durch die Welt reisen, Neues entdecken und immer tiefer in die Welt der Magie eintauchen.</p>
+                </div>
+              </details>
+            </div>
           </header>
           <div class="chromatical-notes">
             <div>
               <h4 data-i18n="chromaIntegration">Mod-Kompatibilität</h4>
-              <p data-i18n="chromaIntegrationText">Einige Mods nutzten dieselben IDs für unterschiedliche Gegenstände, Verzauberungen oder Tränke. Die Belegung ist so angepasst, dass sich die Mods gemeinsam laden lassen.</p>
+              <div class="project-description">
+                <p class="project-description-preview" data-i18n="chromaIntegrationTextPreview">Es dauerte weit mehr als eine Woche, dieses Modpack zum Laufen zu bringen. Es ist die Fortsetzung eines Packs, mit dem ich schon 2021 angefangen…</p>
+                <details class="project-description-details">
+                  <summary>
+                    <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                    <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                  </summary>
+                  <div class="project-description-full">
+                    <p data-i18n="chromaIntegrationText">Es dauerte weit mehr als eine Woche, dieses Modpack zum Laufen zu bringen. Es ist die Fortsetzung eines Packs, mit dem ich schon 2021 angefangen hatte und das ich erst 2024 abschließen konnte. Es wurden zahlreiche Konflikte bei der Generierung von Biom-Spawns, beim Spawn von Mobs und Dungeons, bei Tränken und Verzauberungen behoben, also bei praktisch allem, was es gibt. Auch Konflikte bei der Biomgenerierung zwischen Dimensionen und Konflikte der Dimensionen selbst wurden behoben. Alles wurde ausschließlich von Hand erledigt, ohne irgendwelche Hilfswerkzeuge zu verwenden.</p>
+                  </div>
+                </details>
+              </div>
             </div>
             <div>
-              <h4 data-i18n="chromaPresentation">Ladebildschirm, Menü und Musik</h4>
-              <p data-i18n="chromaPresentationText">Das Modpack hat einen eigenen Ladebildschirm und ein eigenes Hauptmenü. Die Musik ist eigens für die Zusammenstellung ausgewählt.</p>
+              <h4 data-i18n="chromaPresentation">Gestaltung des Modpacks</h4>
+              <div class="project-description">
+                <p class="project-description-preview" data-i18n="chromaPresentationTextPreview">Um dem Pack einen besonderen Charme zu verleihen, wurden ein eigener Ladebildschirm und ein Hauptmenü mit…</p>
+                <details class="project-description-details">
+                  <summary>
+                    <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                    <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                  </summary>
+                  <div class="project-description-full">
+                    <p data-i18n="chromaPresentationText">Um dem Pack einen besonderen Charme zu verleihen, wurden ein eigener Ladebildschirm und ein Hauptmenü mit einer anderen Struktur und anders gestalteten Schaltflächen erstellt. Außerdem wurden der Fenstertitel und das Symbol geändert. Das sieht man gut auf dem ersten Screenshot. Das Pack bietet auch die Möglichkeit, hochwertigere Schriftarten auszuwählen, um die Lesbarkeit zu verbessern und das Spielen angenehmer zu machen.</p>
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
           <div class="slide-gallery" data-gallery role="group" aria-label="Bilder aus Chromatical Awakening" data-i18n-label="chromaGallery">
@@ -340,8 +394,18 @@
             <div class="feature-copy">
               <p class="eyebrow">Linux · Lua · RON</p>
               <h3 id="linux-titel" data-i18n="dotfilesTitle">Linux-Dotfiles</h3>
-              <p data-i18n="dotfilesDescription">Ich sammle meine Linux-Einstellungen hier, damit ich sie auf einem anderen Rechner wiederverwenden kann. Im Repository liegen POVVIM, mein rmpc-Theme und die Einstellungen für Kitty, fish und Starship auf Basis der Dotfiles von end-4. Für MPD und CAVA gibt es eigene Konfigurationen.</p>
-              <p data-i18n="dotfilesGuide">Die Installationsanleitungen stehen im Repository.</p>
+              <div class="project-description">
+                <p class="project-description-preview" data-i18n="dotfilesDescriptionPreview">Das ist eine Sammlung der wichtigsten Anpassungen, die ich für mein Setup zusammengestellt habe. Weil ich das System möglichst genau an meine Bedürfnisse anpassen wollte, reichte mir nicht aus, was ich im Internet finden…</p>
+                <details class="project-description-details">
+                  <summary>
+                    <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                    <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                  </summary>
+                  <div class="project-description-full">
+                    <p data-i18n="dotfilesDescription">Das ist eine Sammlung der wichtigsten Anpassungen, die ich für mein Setup zusammengestellt habe. Weil ich das System möglichst genau an meine Bedürfnisse anpassen wollte, reichte mir nicht aus, was ich im Internet finden konnte. Deshalb habe ich nach und nach das, was ich brauchte, für mich angepasst, und über mehrere Jahre der Nutzung ist daraus eine kleine Sammlung von Konfigurationen entstanden. Ich teile sie hier, weil sie vielleicht jemandem gefallen. Zu den wichtigsten Dingen gehören eine kleine Konfiguration für das Terminal kitty mit der Schrift, die ich verwende, und ein mit fish und Starship erstellter Terminal-Prompt. Als Grundlage für den Prompt dienten Einstellungen aus den Dotfiles von end-4. Die beiden wichtigsten Konfigurationen sind Neovim und rmpc. Weiter unten kann man Screenshots davon ansehen und ausführlichere Informationen dazu lesen. Alle Installationsanleitungen gibt es auf meinem GitHub. Alle Konfigurationen wurden ausschließlich unter Arch Linux und mit dessen Kernel getestet und verwendet, sollten theoretisch aber auch auf den meisten anderen Distributionen problemlos funktionieren.</p>
+                  </div>
+                </details>
+              </div>
             </div>
             <div class="action-row">
               <a class="button button--dark" href="https://github.com/povargg/dotfiles" target="_blank" rel="noopener noreferrer">
@@ -361,7 +425,18 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="povvim-titel">POVVIM</h4>
-                <p data-i18n="povvimDescription">POVVIM ist mein Neovim-Setup auf Basis von LazyVim. Ich vergleiche Änderungen mit CodeDiff und committe sie mit Neogit direkt im Editor. Für HTML und Markdown nutze ich Live Preview, und Builds starte ich über Overseer aus Neovim.</p>
+                <div class="project-description">
+                  <p class="project-description-preview" data-i18n="povvimDescriptionPreview">Das ist eine Konfiguration für Neovim, die auf der praktischen Grundlage von LazyVim entstanden ist. Sie enthält viele Plugins. Mehr über jedes davon kann man in der Beschreibung der Dotfiles in meinem…</p>
+                  <details class="project-description-details">
+                    <summary>
+                      <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                      <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                    </summary>
+                    <div class="project-description-full">
+                      <p data-i18n="povvimDescription">Das ist eine Konfiguration für Neovim, die auf der praktischen Grundlage von LazyVim entstanden ist. Sie enthält viele Plugins. Mehr über jedes davon kann man in der Beschreibung der Dotfiles in meinem Repository nachlesen. Zu den wichtigsten Funktionen, die ich hinzugefügt habe, gehört die Möglichkeit, hilfreiche Markierungen im Code zu setzen, um die anstehenden Aufgaben besser im Blick zu behalten, Codeblöcke in Klammern bequem auf- und wieder zuzuklappen, Zeilen und Textblöcke schnell zu kommentieren und Trennlinien aus Kommentaren im Code zu erstellen. Und natürlich gibt es die Möglichkeit, eine Website zur einfacheren Bearbeitung in einer Live-Vorschau zu öffnen.</p>
+                    </div>
+                  </details>
+                </div>
               </div>
             </section>
             <section class="dotfile" aria-labelledby="rmpc-titel">
@@ -374,7 +449,18 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="rmpc-titel">rmpc</h4>
-                <p data-i18n="rmpcDescription">Für mein end-4-Setup habe ich rmpc mit den Farben von Gruvbox eingerichtet. Das Grundlayout habe ich beibehalten und eigene Symbole ergänzt. Die Tabs sind jetzt auf Japanisch beschriftet. So gefällt es mir besser.</p>
+                <div class="project-description">
+                  <p class="project-description-preview" data-i18n="rmpcDescriptionPreview">Ich wollte meine Playlists und Tracks schon immer bequem verwalten können, ohne von anderen Anwendungen abgelenkt zu werden.</p>
+                  <details class="project-description-details">
+                    <summary>
+                      <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                      <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                    </summary>
+                    <div class="project-description-full">
+                      <p data-i18n="rmpcDescription">Ich wollte meine Playlists und Tracks schon immer bequem verwalten können, ohne von anderen Anwendungen abgelenkt zu werden. Deshalb habe ich meine eigene Konfiguration für die recht bekannte TUI rmpc auf Basis von MPD erstellt. Damit kann man schnell zwischen Tracks wechseln und sie in hoher Qualität ohne Werbung hören, natürlich diejenigen, die bereits auf das Gerät heruntergeladen wurden. Die Bedienung geht sowohl mit der Tastatur als auch mit der Maus, je nachdem, was einem besser passt. Als Hauptfarbpalette habe ich Gruvbox verwendet. Fast alle Standardsymbole habe ich durch eigene ersetzt und viele Bedienelemente ins Japanische übersetzt, weil das für mich optisch ansprechender aussah.</p>
+                    </div>
+                  </details>
+                </div>
                 <ul class="palette" aria-label="Farbpalette des rmpc-Themes" data-i18n-label="rmpcPalette">
                   <li><span style="--swatch: #1d2021" aria-hidden="true"></span><code>#1D2021</code></li>
                   <li><span style="--swatch: #665c54" aria-hidden="true"></span><code>#665C54</code></li>
@@ -395,8 +481,19 @@
         <article class="feature web-project" id="portfolio-webseite" aria-labelledby="web-titel">
           <div>
             <p class="eyebrow">Web · HTML · CSS</p>
-            <h3 id="web-titel" data-i18n="portfolioTitle">Portfolio-Webseite</h3>
-            <p data-i18n="portfolioDescription">Ich habe diese Seite für meine Bewerbung um ein duales Studium gebaut. Hier kann ich auch Farbschemata und Liquid Glass ausprobieren und prüfen, wie die Seite auf dem Handy und mit der Tastatur funktioniert.</p>
+            <h3 id="web-titel" data-i18n="portfolioTitle">Diese Website</h3>
+            <div class="project-description">
+              <p class="project-description-preview" data-i18n="portfolioDescriptionPreview">Sie wurde aus mehreren Gründen erstellt. Ich wollte alle meine Projekte und Entwicklungen festhalten, damit man alles bequem an einem Ort finden…</p>
+              <details class="project-description-details">
+                <summary>
+                  <span class="project-description-show" data-i18n="readMore">Weiterlesen</span>
+                  <span class="project-description-hide" data-i18n="readLess">Weniger anzeigen</span>
+                </summary>
+                <div class="project-description-full">
+                  <p data-i18n="portfolioDescription">Sie wurde aus mehreren Gründen erstellt. Ich wollte alle meine Projekte und Entwicklungen festhalten, damit man alles bequem an einem Ort finden und die nötigen Informationen über die Projekte und über mich als Entwickler nachlesen kann. Außerdem wollte ich bei der Bewerbung für ein duales Studium alle meine Leistungen übersichtlich zeigen können. Wenn ich neue Projekte umsetze, kommen auf dieser Website weitere Informationen über mich und alles, was ich mache, hinzu.</p>
+                </div>
+              </details>
+            </div>
           </div>
           <a class="button button--outline" href="https://github.com/povargg/portfolio" target="_blank" rel="noopener noreferrer">
             <span data-i18n="source">Quellcode</span>
@@ -414,14 +511,15 @@
         </p>
       </div>
       <div class="skills-grid">
-        <article class="skill-card" data-skill="software" aria-labelledby="skill-software">
+        <article class="skill-card" data-skill="hardware" aria-labelledby="skill-hardware">
           <div class="skill-shell">
             <div class="skill-turn">
               <div class="skill-face skill-front">
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
-                  <h3 id="skill-software" data-i18n="skillSoftware">Softwareentwicklung</h3>
-                  <p><span data-i18n="skillSoftwareText">C++17, Win32 und DirectX am Beispiel von</span> <a href="#ultimate-desktop-effects">Ultimate Desktop Effects</a>.</p>
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-hardware"/></svg>
+                  <h3 id="skill-hardware" data-i18n="skillHardware">Auswahl von PC-Komponenten</h3>
+                  <p data-i18n="skillHardwareText">Die passenden Komponenten für einen PC entsprechend dem Budget und der Aufgabe auswählen können.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -429,7 +527,7 @@
               </div>
             </div>
           </div>
-          <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-software" data-i18n="openSkill">Details anzeigen</button>
+          <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-hardware" data-i18n="openSkill">Details anzeigen</button>
         </article>
         <article class="skill-card" data-skill="linux" aria-labelledby="skill-linux">
           <div class="skill-shell">
@@ -437,8 +535,9 @@
               <div class="skill-face skill-front">
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
-                  <h3 id="skill-linux">Linux</h3>
-                  <p><span data-i18n="skillLinuxText">Editor, Shell und Desktop im Zusammenspiel. Die Einstellungen stehen in den</span> <a href="#linux-dotfiles" data-i18n="dotfilesLink">Linux-Dotfiles</a>.</p>
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-linux"/></svg>
+                  <h3 id="skill-linux" data-i18n="skillLinux">Linux ricing</h3>
+                  <p data-i18n="skillLinuxText">Das System an die eigenen Aufgaben und den eigenen Geschmack anpassen können.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -454,8 +553,9 @@
               <div class="skill-face skill-front">
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-web"/></svg>
                   <h3 id="skill-web" data-i18n="skillWeb">Webentwicklung</h3>
-                  <p><span data-i18n="skillWebText">Responsives Layout mit HTML, CSS und JavaScript für dieses</span> <a href="#portfolio-webseite" data-i18n="portfolioLink">Portfolio</a>.</p>
+                  <p data-i18n="skillWebText">Responsive Websites mit kreativen Lösungen entwickeln.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -471,8 +571,9 @@
               <div class="skill-face skill-front">
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
-                  <h3 id="skill-git" data-i18n="skillGit">Versionsverwaltung</h3>
-                  <p><span data-i18n="skillGitText">Änderungsverlauf mit Git und Anleitungen auf</span> <a href="https://github.com/povargg" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-git"/></svg>
+                  <h3 id="skill-git" data-i18n="skillGit">Git und Cloudflare</h3>
+                  <p data-i18n="skillGitText">Git für die übersichtliche Versionsverfolgung und Cloudflare für das Hosting von Websites nutzen.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -488,8 +589,9 @@
               <div class="skill-face skill-front">
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
-                  <h3 id="skill-modding" data-i18n="skillModding">Mod-Integration</h3>
-                  <p><span data-i18n="skillModdingText">Konfiguration und Kompatibilität der Mods in</span> <a href="#chromatical-awakening">Chromatical Awakening</a>.</p>
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-modding"/></svg>
+                  <h3 id="skill-modding" data-i18n="skillModding">Minecraft-Modpacks erstellen</h3>
+                  <p data-i18n="skillModdingText">Die passenden Mods in einem Pack kombinieren und das Pack gestalten können.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -498,6 +600,24 @@
             </div>
           </div>
           <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-modding" data-i18n="openSkill">Details anzeigen</button>
+        </article>
+        <article class="skill-card" data-skill="design" aria-labelledby="skill-design">
+          <div class="skill-shell">
+            <div class="skill-turn">
+              <div class="skill-face skill-front">
+                <div class="skill-reflection" aria-hidden="true"></div>
+                <div class="skill-content">
+                  <svg class="skill-icon" width="24" height="24" aria-hidden="true"><use href="#skill-icon-design"/></svg>
+                  <h3 id="skill-design" data-i18n="skillDesign">Gestaltungsregeln anwenden</h3>
+                  <p data-i18n="skillDesignText">Gestaltungsentscheidungen über den persönlichen Geschmack hinaus beurteilen können.</p>
+                </div>
+              </div>
+              <div class="skill-face skill-back" aria-hidden="true">
+                <div class="skill-reflection" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-design" data-i18n="openSkill">Details anzeigen</button>
         </article>
       </div>
     </section>
@@ -599,6 +719,14 @@
     </div>
   </footer>
   </div>
+  <svg class="skill-icon-library" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="skill-icon-hardware" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="skill-icon-linux" viewBox="0 0 24 24"><path d="M3 5.5h8m4 0h6M3 12h3m4 0h11M3 18.5h11m4 0h3"/><circle cx="13" cy="5.5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18.5" r="2"/></symbol>
+    <symbol id="skill-icon-web" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19m-7 0V20M6 12.5h4.5M6 16h3"/></symbol>
+    <symbol id="skill-icon-git" viewBox="0 0 24 24"><path d="M7.5 18.5H6a4 4 0 0 1-.7-7.9 6.7 6.7 0 0 1 12.7-1 4.5 4.5 0 0 1 .3 8.9H17m-5.5 2v-7m0 4h2.1a2.4 2.4 0 0 0 2.4-2.4V14"/><circle cx="11.5" cy="12" r="1.5"/><circle cx="16" cy="12.5" r="1.5"/></symbol>
+    <symbol id="skill-icon-modding" viewBox="0 0 24 24"><path d="M12 2.8 21 7.6v8.8l-9 4.8-9-4.8V7.6l9-4.8Z"/><path d="m3 7.6 9 4.8 9-4.8m-9 4.8v8.8m-4.5-16L16.5 10"/></symbol>
+    <symbol id="skill-icon-design" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M6 8.5h2.5M6 12h1m1 4 1-4L17.4 3.6a2 2 0 0 1 2.8 2.8L11.8 15 8 16Zm7.4-10.4 2.8 2.8"/></symbol>
+  </svg>
   <dialog class="skill-dialog" aria-labelledby="skill-dialog-title">
     <div class="skill-flight">
     <div class="skill-expanded">
@@ -606,58 +734,35 @@
         <div class="skill-reflection" aria-hidden="true"></div>
         <div class="skill-detail-layout">
           <header class="skill-detail-identity">
-            <span class="material-symbol skill-emblem" aria-hidden="true"></span>
-            <h2 id="skill-dialog-title"></h2>
+            <span class="skill-emblem" aria-hidden="true"><svg class="skill-icon" width="24" height="24"><use href="#skill-icon-hardware"/></svg></span>
+            <h2 id="skill-dialog-title" tabindex="-1" autofocus></h2>
           </header>
           <div class="skill-detail-notes">
-            <section data-skill-details="software" data-emblem="code" hidden>
-              <p class="eyebrow">C++17 · Win32 · DirectX</p>
-              <p data-i18n="softwareDetails">Für Ultimate Desktop Effects habe ich die Effekte in einem Overlay und einem gemeinsamen Menü im Infobereich zusammengeführt. Beim Wechsel pausiert die bisherige Szene. Bei der Rückkehr läuft sie an derselben Stelle weiter.</p>
-              <ul>
-                <li data-i18n="softwareDetailOne">Regen, Laub und Halloween lassen sich getrennt konfigurieren.</li>
-                <li data-i18n="softwareDetailTwo">Das Overlay und die Bedienung laufen über Win32. DirectX zeichnet die Effekte.</li>
-              </ul>
-              <a class="button button--outline" href="#ultimate-desktop-effects">Ultimate Desktop Effects</a>
+            <section data-skill-details="hardware" hidden>
+              <p data-i18n="hardwareDetails">Kurz nachdem ich mit dem Programmieren angefangen hatte, fand ich es wichtig, mich auch mit Computern und ihren Komponenten auszukennen. Deshalb verbrachte ich sehr viel Zeit damit, mich über Prozessoren, Grafikkarten, Mainboards und Arbeitsspeicher zu informieren. Ich habe mir sehr viele Benchmarks beliebter Kombinationen in verschiedenen Preisklassen angesehen und die Leistung und Rechenfähigkeit vieler einzelner Komponenten bei unterschiedlichen Aufgaben und in verschiedenen Situationen untersucht. Mit diesem Wissen, meinem Verständnis dafür, wie Anwendungen funktionieren, und meinem Einblick in die Arbeitsweisen verschiedener Menschen, die mit Computern arbeiten, kann ich für die jeweilige Aufgabe die optimale Zusammenstellung von Komponenten im passenden Budget finden.</p>
             </section>
-            <section data-skill-details="linux" data-emblem="terminal" hidden>
-              <p class="eyebrow">Neovim · fish · Kitty · rmpc</p>
-              <p data-i18n="linuxDetails">Ich richte Editor, Terminal und Desktop unter Linux so ein, dass sie im Alltag gut zusammenpassen. Die Einstellungen halte ich in den Dotfiles fest und kann sie bei Bedarf auf einen anderen Rechner mitnehmen.</p>
-              <ul>
-                <li data-i18n="linuxDetailOne">POVVIM bündelt Bearbeitung, Git und Build-Aufgaben in Neovim.</li>
-                <li data-i18n="linuxDetailTwo">rmpc verwendet eine Gruvbox-Palette, eigene Symbole und japanische Reiternamen.</li>
-              </ul>
+            <section data-skill-details="linux" hidden>
+              <p data-i18n="linuxDetails">Ich kann Konfigurationen für grundlegende Anwendungen erstellen und übertragen, die viele Entwickler unter Linux nutzen. Dazu gehören Neovim, rmpc, MPD, fish, kitty und viele andere Terminals sowie kleine TUI-Anwendungen wie CAVA für visuelle Zwecke. Darüber hinaus kann ich Konfigurationen für Hyprland und teilweise auch für Quickshell erstellen und Webanwendungen für eine bequemere Nutzung entwickeln. So kann ich die Entwicklungsumgebung und das System selbst möglichst gut einrichten und auf meine Bedürfnisse abstimmen.</p>
               <a class="button button--outline" href="#linux-dotfiles" data-i18n="dotfilesTitle">Linux-Dotfiles</a>
             </section>
-            <section data-skill-details="web" data-emblem="web" hidden>
-              <p class="eyebrow">HTML · CSS · JavaScript · Three.js</p>
-              <p data-i18n="webDetails">In diesem Portfolio probiere ich Layouts und Effekte direkt auf der Seite aus. Ich prüfe die Texte in allen drei Sprachen und teste, wie sich die Seite mit Maus, Tastatur und Touch bedienen lässt.</p>
-              <ul>
-                <li data-i18n="webDetailOne">HTML und CSS bestimmen Layout und Bedienelemente. JavaScript setzt Sprachwechsel, Einstellungen und interaktive Ansichten um.</li>
-                <li data-i18n="webDetailTwo">Shader in Three.js erzeugen Glas, Reflexionen und bewegte Oberflächen.</li>
-              </ul>
-              <a class="button button--outline" href="#portfolio-webseite" data-i18n="portfolioTitle">Portfolio-Webseite</a>
+            <section data-skill-details="web" hidden>
+              <p data-i18n="webDetails">Ich kann Websites für unterschiedliche Aufgaben erstellen. Beispiele dafür sind diese Website und die Websites im Abschnitt „Erfahrung“. Ich programmiere mit HTML, CSS und JavaScript und binde Bibliotheken wie Three.js und Bootstrap sowie Schriftarten ein. Das erleichtert die Gestaltung des Layouts und erweitert die Designmöglichkeiten. Außerdem kann ich Informationen sinnvoll auf der Website verteilen und die richtigen Punkte hervorheben.</p>
+              <a class="button button--outline" href="#portfolio-webseite" data-i18n="portfolioTitle">Diese Website</a>
             </section>
-            <section data-skill-details="git" data-emblem="account_tree" hidden>
-              <p class="eyebrow">Git · GitHub · Neogit</p>
-              <p data-i18n="gitDetails">In Git halte ich fest, was ich an meinen Apps, Konfigurationen und dieser Website ändere. Auf GitHub liegen der Quellcode und die Anleitung zum jeweiligen Projekt, damit ich die Einrichtung später nachvollziehen kann.</p>
-              <ul>
-                <li data-i18n="gitDetailOne">Mit Neogit und CodeDiff lassen sich Änderungen vor dem Commit in Neovim prüfen.</li>
-                <li data-i18n="gitDetailTwo">Die Repositories enthalten Anleitungen zur Einrichtung und je nach Projekt auch Downloads.</li>
-              </ul>
+            <section data-skill-details="git" hidden>
+              <p data-i18n="gitDetails">Änderungen in einem Projekt bequem nachverfolgen, die Zusammenarbeit mit anderen Entwicklern vereinfachen, Code einsehen und ein Projekt in verschiedene Branches aufteilen zu können, ist zweifellos eine wichtige Fähigkeit für die Entwicklung jeder Anwendung oder Website. Git zu lernen hat mir ohne Zweifel geholfen, die Entwicklung besser zu organisieren und einen besseren visuellen Überblick über meine Projekte zu bekommen. Natürlich kann ich auch zu einem früheren Stand zurückkehren und bei Bedarf auf die gewünschte Version wechseln. Cloudflare kann ich nutzen, um eine Website unter der gewünschten Domain zu hosten und recht einfache Aufgaben zu erledigen.</p>
               <a class="button button--outline" href="https://github.com/povargg?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="repositories">Alle Repositories</a>
             </section>
-            <section data-skill-details="modding" data-emblem="code" hidden>
-              <p class="eyebrow">Minecraft Java Edition · 1.7.10</p>
-              <p data-i18n="moddingDetails">Bei Chromatical Awakening mussten die Einstellungen vieler Mods zusammenpassen. Die Konflikte wurden in den Konfigurationen gelöst, damit die Mods in einer gemeinsamen Spielwelt laufen.</p>
-              <ul>
-                <li data-i18n="moddingDetailOne">Doppelt belegte IDs für Gegenstände, Verzauberungen und Tränke wurden neu vergeben.</li>
-                <li data-i18n="moddingDetailTwo">Ladebildschirm und Hauptmenü gestaltet und Musik für das Modpack ausgewählt.</li>
-              </ul>
+            <section data-skill-details="modding" hidden>
+              <p data-i18n="moddingDetails">Als ich das gelernt habe, hatte ich nicht besonders viele Informationsquellen und musste mir vieles selbst erarbeiten. Durch meine Erfahrung mit rund 50 Modpacks, die ich bisher erstellt habe, auch wenn die meisten davon eher klein waren, habe ich viele Mods im Kopf und kann die passenden für fast jede Art von Modpack auswählen. Ich kenne auch viele typische Konflikte zwischen Mods und ihren Inhalten sowie die jeweiligen Lösungswege. Auch in ungewöhnlicheren Fällen kann ich Konflikte aufspüren und lösen. Ich kann eigene Menüs und Ladebildschirme für Modpacks erstellen, soweit es die jeweilige Version zulässt, und die Packs so weit wie möglich optimieren. Am liebsten arbeite ich mit älteren Versionen bis 1.12.2.</p>
               <a class="button button--outline" href="#chromatical-awakening">Chromatical Awakening</a>
+            </section>
+            <section data-skill-details="design" hidden>
+              <p data-i18n="designDetails">Eines meiner wichtigsten Fächer in der Abiturstufe ist zurzeit GMT. Dort habe ich sehr viele Gestaltungsregeln gelernt, etwa zum Kombinieren von Schriftarten und Farben, zum Filmen und zur Kamerabewegung und zur Auswahl passender Bilder. Außerdem habe ich mich mit der psychologischen Wirkung von Gestaltung auf Menschen und mit den Grundlagen der menschlichen Wahrnehmung beschäftigt. Dazu habe ich den Umgang mit Vektorgrafiken und weitere Grundlagen der Gestaltung gelernt. Das alles habe ich in der Theorie gelernt und in vielen kleinen Projekten praktisch erprobt.</p>
             </section>
           </div>
         </div>
-        <button class="header-control skill-close" type="button" aria-label="Details schließen" data-i18n-label="closeSkill" autofocus>
+        <button class="header-control skill-close" type="button" aria-label="Details schließen" data-i18n-label="closeSkill">
           <span class="material-symbol" aria-hidden="true">close</span>
         </button>
       </div>
