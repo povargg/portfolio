@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n-content="metadata" content="Taras Shybaievs Portfolio für ein duales IT-Studium mit Windows-Apps, Linux-Dotfiles, Webprojekten und einem Minecraft-Modpack.">
+  <meta name="description" data-i18n-content="metadata" content="Taras Shybaievs Portfolio für ein duales Studium in der IT. Mit Linux-Dotfiles, Ultimate Desktop Effects und Einblicken in seine Webentwicklung.">
   <meta name="theme-color" content="#faf4e9">
   <title data-i18n="documentTitle">Taras Shybaiev | Portfolio</title>
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
@@ -196,8 +196,8 @@
         </div>
       </div>
       <div class="project-shortcuts" role="group" aria-label="Projektübersicht" data-i18n-label="projectShortcuts">
-        <a href="#ultimate-desktop-effects">Desktop Effects</a>
-        <a href="#windock">WinDock</a>
+        <a href="#ultimate-desktop-effects">Ultimate Desktop Effects</a>
+        <a href="#povardock">PovarDock</a>
         <a href="#chromatical-awakening">Chromatical Awakening</a>
         <a href="#linux-dotfiles" data-i18n="dotfilesShortcut">Dotfiles</a>
         <a href="#portfolio-webseite" data-i18n="websites">Webseiten</a>
@@ -217,14 +217,14 @@
         <article id="ultimate-desktop-effects" class="feature feature--windows" aria-labelledby="windows-titel">
           <div class="windows-copy">
             <div class="project-meta">
-              <img class="app-icon" src="assets/icons/ue-logo.png" width="64" height="64" alt="" loading="lazy" decoding="async">
+              <img class="app-icon app-icon--smooth" src="assets/icons/ultimate-desktop-effects-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async">
               <p class="eyebrow">Windows · C++17 · DirectX</p>
             </div>
-            <h3 id="windows-titel">UltimateDesktop<wbr>Effects</h3>
-            <p data-i18n="windowsDescription">Auf dem Desktop bleibt Schnee auf Fenstern liegen, Regen sammelt sich an der Taskleiste und Laub fällt über den Bildschirm. An Halloween seilen sich Pixelspinnen ab. Die Effekte lassen sich über das Symbol im Infobereich wechseln und einzeln einstellen. Die App läuft unter Windows 10 und 11.</p>
-            <p><span data-i18n="windowsCredit">Regen, Laub und Halloween sind eigene Erweiterungen. Das Windows-Overlay und der Schnee basieren auf</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">LayerSnow von flipkips</a>.</p>
+            <h3 id="windows-titel">Ultimate Desktop Effects</h3>
+            <p data-i18n="windowsDescription">Ich habe Schnee, Regen, fallende Blätter und Halloween in einer App für Windows 10 und 11 zusammengebracht. Schnee bleibt auf Fenstern liegen, Regen sammelt sich an der Taskleiste und im Halloween-Modus seilen sich Pixelspinnen ab. Jeder Effekt hat eigene Einstellungen. Der Wechsel ist direkt über das Menü im Infobereich möglich.</p>
+            <p><span data-i18n="windowsCredit">Die Effekte für Regen, Blätter und Halloween habe ich entwickelt. Das Windows-Overlay und der ursprüngliche Schneeeffekt basieren auf</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">LayerSnow von flipkips</a>.</p>
             <div class="action-row">
-              <a class="button button--dark" href="https://github.com/povargg/UltimateDesktopEffects/releases/latest/download/UltimateDesktopEffects.exe" target="_blank" rel="noopener noreferrer">
+              <a class="button button--dark" href="https://github.com/povargg/Ultimate-Desktop-Effects/releases/latest/download/Ultimate-Desktop-Effects-x64.exe" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="windowsDownload">Windows-Download</span>
               </a>
             </div>
@@ -255,17 +255,18 @@
           </div>
         </article>
 
-        <article id="windock" class="feature web-project" aria-labelledby="windock-titel">
+        <article id="povardock" class="feature web-project" aria-labelledby="povardock-titel">
+          <span id="windock" class="legacy-project-anchor" aria-hidden="true"></span>
           <div>
             <div class="project-meta">
-              <img class="app-icon app-icon--smooth" src="assets/icons/windock.webp" width="144" height="144" alt="" loading="lazy" decoding="async">
+              <img class="app-icon app-icon--smooth" src="assets/icons/povardock-icon.png" width="144" height="144" alt="" loading="lazy" decoding="async">
               <p class="eyebrow">Windows 11 · Rust · Win32</p>
             </div>
-            <h3 id="windock-titel">WinDock</h3>
-            <p data-i18n="windockDescription">WinDock bringt ein anpassbares Dock und eine Schnellsuche für Windows 11 mit. Alt + Leertaste öffnet die Suche nach Apps, Dateien und offenen Fenstern. Für das Dock stehen Farbpaletten und ein einstellbarer Liquid-Glass-Effekt zur Verfügung.</p>
-            <p><span data-i18n="windockCredit">WinDock ist ein Fork von</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="windockUpstream">Wisp von Sumir Seth</a> <span data-i18n="windockCreditEnd">für ein eigenes Windows-Setup.</span></p>
+            <h3 id="povardock-titel">PovarDock</h3>
+            <p data-i18n="povardockDescription">Mein Dock mit Tastatur-Launcher für Windows 11. Apps, Dateien und Emojis lassen sich per Tastatur finden. Häufig genutzte Apps können im Dock angeheftet werden, und per Tastenkürzel geht es zum gewünschten virtuellen Desktop. Für die Optik gibt es Farbschemata und Liquid Glass.</p>
+            <p><span data-i18n="povardockCredit">Basiert auf</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="povardockUpstream">Wisp von Sumir Seth</a>.</p>
           </div>
-          <a class="button button--dark" href="https://github.com/povargg/WinDock/releases/latest/download/windock-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="windowsDownload">Windows-Download</a>
+          <a class="button button--dark" href="https://github.com/povargg/PovarDock/releases/latest/download/povardock-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="windowsDownload">Windows-Download</a>
         </article>
 
         <article id="chromatical-awakening" class="feature feature--chromatical" aria-labelledby="chromatical-titel">
@@ -339,8 +340,8 @@
             <div class="feature-copy">
               <p class="eyebrow">Linux · Lua · RON</p>
               <h3 id="linux-titel" data-i18n="dotfilesTitle">Linux-Dotfiles</h3>
-              <p data-i18n="dotfilesDescription">Das Repository sammelt Einstellungen für Neovim, den Musikplayer rmpc und das Terminal. Kitty, fish und Starship bauen auf den Dotfiles von end-4 auf. Für MPD und CAVA gibt es eigene Konfigurationen.</p>
-              <p data-i18n="dotfilesGuide">Die Anleitung auf GitHub erklärt die Einrichtung.</p>
+              <p data-i18n="dotfilesDescription">Ich sammle meine Linux-Einstellungen hier, damit ich sie auf einem anderen Rechner wiederverwenden kann. Im Repository liegen POVVIM, mein rmpc-Theme und die Einstellungen für Kitty, fish und Starship auf Basis der Dotfiles von end-4. Für MPD und CAVA gibt es eigene Konfigurationen.</p>
+              <p data-i18n="dotfilesGuide">Die Installationsanleitungen stehen im Repository.</p>
             </div>
             <div class="action-row">
               <a class="button button--dark" href="https://github.com/povargg/dotfiles" target="_blank" rel="noopener noreferrer">
@@ -360,7 +361,7 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="povvim-titel">POVVIM</h4>
-                <p data-i18n="povvimDescription">POVVIM ist ein Neovim-Setup auf Basis von LazyVim. Neogit und CodeDiff helfen beim Vergleichen und Committen von Änderungen. Live Preview zeigt HTML und Markdown an, und Overseer startet Build-Aufgaben direkt aus dem Editor.</p>
+                <p data-i18n="povvimDescription">POVVIM ist mein Neovim-Setup auf Basis von LazyVim. Ich vergleiche Änderungen mit CodeDiff und committe sie mit Neogit direkt im Editor. Für HTML und Markdown nutze ich Live Preview, und Builds starte ich über Overseer aus Neovim.</p>
               </div>
             </section>
             <section class="dotfile" aria-labelledby="rmpc-titel">
@@ -373,7 +374,7 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="rmpc-titel">rmpc</h4>
-                <p data-i18n="rmpcDescription">rmpc nutzt ein Gruvbox-Farbschema, das zum end-4-Desktop passt. Dazu kommen eigene Symbole und Reiternamen auf Japanisch im vertrauten Layout des Players.</p>
+                <p data-i18n="rmpcDescription">Für mein end-4-Setup habe ich rmpc mit den Farben von Gruvbox eingerichtet. Das Grundlayout habe ich beibehalten und eigene Symbole ergänzt. Die Tabs sind jetzt auf Japanisch beschriftet. So gefällt es mir besser.</p>
                 <ul class="palette" aria-label="Farbpalette des rmpc-Themes" data-i18n-label="rmpcPalette">
                   <li><span style="--swatch: #1d2021" aria-hidden="true"></span><code>#1D2021</code></li>
                   <li><span style="--swatch: #665c54" aria-hidden="true"></span><code>#665C54</code></li>
@@ -395,7 +396,7 @@
           <div>
             <p class="eyebrow">Web · HTML · CSS</p>
             <h3 id="web-titel" data-i18n="portfolioTitle">Portfolio-Webseite</h3>
-            <p data-i18n="portfolioDescription">Dieses Portfolio entstand für die Bewerbung um ein duales IT-Studium. Im Quellcode auf GitHub lässt sich nachlesen, wie Layout, Sprachwechsel und Effekte umgesetzt sind.</p>
+            <p data-i18n="portfolioDescription">Ich habe diese Seite für meine Bewerbung um ein duales Studium gebaut. Hier kann ich auch Farbschemata und Liquid Glass ausprobieren und prüfen, wie die Seite auf dem Handy und mit der Tastatur funktioniert.</p>
           </div>
           <a class="button button--outline" href="https://github.com/povargg/portfolio" target="_blank" rel="noopener noreferrer">
             <span data-i18n="source">Quellcode</span>
@@ -408,8 +409,8 @@
       <div class="section-heading">
         <h2 id="skills-titel" data-i18n="skills">Skills</h2>
         <p class="skill-details-hint" aria-hidden="true">
-          <span class="skill-click-hint" data-i18n="skillDetailsHint">Für Details eine Karte anklicken.</span>
-          <span class="skill-touch-hint" data-i18n="skillTouchHint">Für Details auf eine Karte tippen.</span>
+          <span class="skill-click-hint" data-i18n="skillDetailsHint">Ein Klick auf eine Karte öffnet die Details.</span>
+          <span class="skill-touch-hint" data-i18n="skillTouchHint">Beim Antippen einer Karte öffnen sich die Details.</span>
         </p>
       </div>
       <div class="skills-grid">
@@ -420,7 +421,7 @@
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
                   <h3 id="skill-software" data-i18n="skillSoftware">Softwareentwicklung</h3>
-                  <p><span data-i18n="skillSoftwareText">Desktop-Effekte mit C++17, Win32 und DirectX in</span> <a href="#ultimate-desktop-effects">UltimateDesktopEffects</a>.</p>
+                  <p><span data-i18n="skillSoftwareText">C++17, Win32 und DirectX am Beispiel von</span> <a href="#ultimate-desktop-effects">Ultimate Desktop Effects</a>.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -611,16 +612,16 @@
           <div class="skill-detail-notes">
             <section data-skill-details="software" data-emblem="code" hidden>
               <p class="eyebrow">C++17 · Win32 · DirectX</p>
-              <p data-i18n="softwareDetails">UltimateDesktopEffects bündelt mehrere Desktop-Effekte in einer App. Das Projekt verbindet die Grafik mit der Windows-Fensterverwaltung und den Einstellungen im Infobereich.</p>
+              <p data-i18n="softwareDetails">Für Ultimate Desktop Effects habe ich die Effekte in einem Overlay und einem gemeinsamen Menü im Infobereich zusammengeführt. Beim Wechsel pausiert die bisherige Szene. Bei der Rückkehr läuft sie an derselben Stelle weiter.</p>
               <ul>
                 <li data-i18n="softwareDetailOne">Regen, Laub und Halloween lassen sich getrennt konfigurieren.</li>
                 <li data-i18n="softwareDetailTwo">Das Overlay und die Bedienung laufen über Win32. DirectX zeichnet die Effekte.</li>
               </ul>
-              <a class="button button--outline" href="#ultimate-desktop-effects">UltimateDesktopEffects</a>
+              <a class="button button--outline" href="#ultimate-desktop-effects">Ultimate Desktop Effects</a>
             </section>
             <section data-skill-details="linux" data-emblem="terminal" hidden>
               <p class="eyebrow">Neovim · fish · Kitty · rmpc</p>
-              <p data-i18n="linuxDetails">Die Dotfiles halten die Einstellungen für Editor, Terminal und Desktop zusammen. So lässt sich das Setup auch auf einem weiteren Rechner einrichten.</p>
+              <p data-i18n="linuxDetails">Ich richte Editor, Terminal und Desktop unter Linux so ein, dass sie im Alltag gut zusammenpassen. Die Einstellungen halte ich in den Dotfiles fest und kann sie bei Bedarf auf einen anderen Rechner mitnehmen.</p>
               <ul>
                 <li data-i18n="linuxDetailOne">POVVIM bündelt Bearbeitung, Git und Build-Aufgaben in Neovim.</li>
                 <li data-i18n="linuxDetailTwo">rmpc verwendet eine Gruvbox-Palette, eigene Symbole und japanische Reiternamen.</li>
@@ -629,7 +630,7 @@
             </section>
             <section data-skill-details="web" data-emblem="web" hidden>
               <p class="eyebrow">HTML · CSS · JavaScript · Three.js</p>
-              <p data-i18n="webDetails">Das Layout passt sich dem Bildschirm an. Die Texte sind auf Deutsch, Englisch und Russisch verfügbar, und die Website lässt sich mit Maus, Tastatur und Touch bedienen.</p>
+              <p data-i18n="webDetails">In diesem Portfolio probiere ich Layouts und Effekte direkt auf der Seite aus. Ich prüfe die Texte in allen drei Sprachen und teste, wie sich die Seite mit Maus, Tastatur und Touch bedienen lässt.</p>
               <ul>
                 <li data-i18n="webDetailOne">HTML und CSS bestimmen Layout und Bedienelemente. JavaScript setzt Sprachwechsel, Einstellungen und interaktive Ansichten um.</li>
                 <li data-i18n="webDetailTwo">Shader in Three.js erzeugen Glas, Reflexionen und bewegte Oberflächen.</li>
@@ -638,7 +639,7 @@
             </section>
             <section data-skill-details="git" data-emblem="account_tree" hidden>
               <p class="eyebrow">Git · GitHub · Neogit</p>
-              <p data-i18n="gitDetails">Git hält Änderungen an Apps, Konfigurationen und der Website fest. GitHub sammelt die Quelltexte und Anleitungen zu den Projekten.</p>
+              <p data-i18n="gitDetails">In Git halte ich fest, was ich an meinen Apps, Konfigurationen und dieser Website ändere. Auf GitHub liegen der Quellcode und die Anleitung zum jeweiligen Projekt, damit ich die Einrichtung später nachvollziehen kann.</p>
               <ul>
                 <li data-i18n="gitDetailOne">Mit Neogit und CodeDiff lassen sich Änderungen vor dem Commit in Neovim prüfen.</li>
                 <li data-i18n="gitDetailTwo">Die Repositories enthalten Anleitungen zur Einrichtung und je nach Projekt auch Downloads.</li>

@@ -54,7 +54,7 @@ const portfolioIntroStory = (() => {
     bio.append(copy);
 
     const scenes = [
-      "ultimate-desktop-effects", "windock", "chromatical-awakening", "linux-dotfiles",
+      "ultimate-desktop-effects", "povardock", "chromatical-awakening", "linux-dotfiles",
       "portfolio-webseite", "skills", "erfahrung", "bildung", "kontakt",
     ]
       .map((id) => cloneScene(document.getElementById(id)));
