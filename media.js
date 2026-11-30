@@ -3,7 +3,7 @@ const portfolioMedia = (() => {
   const wallpaper = document.querySelector(".glass-wallpaper");
   const wallpapers = { light: "glass-meadow.jpg", dark: "glass-sky.jpg" };
   // Bump this name when replacing an original or its compact image.
-  const cacheName = "portfolio-media-v1";
+  const cacheName = "portfolio-media-v3";
   const assetRequests = new Map();
   const documentRequests = new Map();
   const pendingPreviews = new Set();
@@ -39,6 +39,10 @@ const portfolioMedia = (() => {
     try {
       if (!window.caches) return undefined;
       const cache = await caches.open(cacheName);
+      if (!portfolioStorage.allows("images")) {
+        await caches.delete(cacheName);
+        return undefined;
+      }
       for (const name of await caches.keys()) {
         if (name.startsWith("portfolio-media-") && name !== cacheName) await caches.delete(name);
       }
@@ -60,7 +64,7 @@ const portfolioMedia = (() => {
     const put = async () => {
       // A late thumbnail must never replace an original, even in another tab.
       if (response.url !== key && (await findCached(cache, key))?.url === key) return;
-      await cache.put(key, response);
+      if (portfolioStorage.allows("images")) await cache.put(key, response);
     };
     try {
       if (navigator.locks) await navigator.locks.request(cacheName + ":" + key, put);
@@ -77,11 +81,10 @@ const portfolioMedia = (() => {
     const requested = full ? original : compact;
     if (location.protocol === "file:") return { url: requested, full };
 
-    cachePromise ??= openCache();
-    const cache = await cachePromise;
+    const cache = portfolioStorage.allows("images") ? await (cachePromise ??= openCache()) : undefined;
     const cached = await findCached(cache, original);
     if (cached && (cached.url === requested || quality === "progressive" && cached.url === original)) {
-      return { url: URL.createObjectURL(await cached.blob()), full: cached.url === original };
+      return { url: URL.createObjectURL(await cached.blob()), fallback: cached.url, full: cached.url === original };
     }
 
     const response = await fetch(requested, { cache: cache ? "no-store" : "default" });
@@ -91,8 +94,12 @@ const portfolioMedia = (() => {
     const copy = cache ? response.clone() : null;
     const blob = await response.blob();
     if (copy) void storeAsset(cache, original, copy);
-    return { url: URL.createObjectURL(blob), full };
+    return { url: URL.createObjectURL(blob), fallback: requested, full };
   }
+
+  document.addEventListener("portfolio:storage", () => {
+    if (!portfolioStorage.allows("images")) cachePromise = undefined;
+  });
 
   async function image(file, quality = "preview") {
     const key = file + ":" + quality;
@@ -102,11 +109,20 @@ const portfolioMedia = (() => {
         throw error;
       }));
     }
-    const { url, full } = await assetRequests.get(key);
+    const asset = await assetRequests.get(key);
+    const { url, fallback, full } = asset;
     const element = new Image();
     element.decoding = "async";
     element.src = url;
-    await element.decode();
+    try {
+      await element.decode();
+    } catch (error) {
+      if (!fallback || url === fallback) throw error;
+      // Some environments can load the image URL but cannot decode a blob URL.
+      asset.url = fallback;
+      element.src = fallback;
+      await element.decode();
+    }
     return { element, full };
   }
 

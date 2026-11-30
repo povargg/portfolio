@@ -1,5 +1,3 @@
-const portfolioTranslations = Object.create(null);
-
 (() => {
   const root = document.documentElement;
   const header = document.querySelector(".site-header");
@@ -11,7 +9,6 @@ const portfolioTranslations = Object.create(null);
   const appearanceToggle = appearance.querySelector(".appearance-toggle");
   const appearancePanel = appearance.querySelector(".preferences-panel");
   const paletteSelect = document.querySelector("#palette-select");
-  const languageSelects = document.querySelectorAll('select[name="language"]');
   const modeOptions = [...document.querySelectorAll('[name="color-mode"]')];
   const switches = document.querySelectorAll('input[role="switch"]');
   const stickyNavControl = document.querySelector(".sticky-nav-control");
@@ -78,74 +75,16 @@ const portfolioTranslations = Object.create(null);
   document.addEventListener("portfolio:intro", updateGlass);
   document.addEventListener("portfolio:scene", () => { if (!liquidGlass) updateGlass(); });
 
-  const translationAttributes = {
-    "data-i18n": null,
-    "data-i18n-label": "aria-label",
-    "data-i18n-title": "title",
-    "data-i18n-alt": "alt",
-    "data-i18n-content": "content",
-  };
-  const originalTranslations = new Map();
-  const bindings = [];
-  let displayedLanguage = "de";
-
-  function bindTranslations(scope) {
-    const added = [];
-    for (const [dataAttribute, attribute] of Object.entries(translationAttributes)) {
-      for (const element of scope.querySelectorAll(`[${dataAttribute}]`)) {
-        const key = element.getAttribute(dataAttribute);
-        const originalKey = dataAttribute + ":" + key;
-        if (!originalTranslations.has(originalKey)) {
-          originalTranslations.set(originalKey, attribute ? element.getAttribute(attribute) : element.textContent);
-        }
-        added.push({ element, attribute, key, original: originalTranslations.get(originalKey) });
-      }
-    }
-    bindings.push(...added);
-    return added;
-  }
-
-  function applyLanguage(language, elements) {
-    const translation = portfolioTranslations[language];
-    for (const { element, attribute, key, original } of elements) {
-      const value = translation?.[key] ?? original;
-      if (attribute) element.setAttribute(attribute, value);
-      else element.textContent = value;
-    }
-  }
-  bindTranslations(document);
-
-  function showLanguage(language) {
-    if (language === displayedLanguage) return;
-    applyLanguage(language, bindings);
-    displayedLanguage = language;
-    root.lang = language;
+  document.addEventListener("portfolio:language", () => {
     for (const translate of translateGalleries) translate();
-    document.dispatchEvent(new Event("portfolio:language"));
     if (currentSkill) skillDialogTitle.textContent = currentSkill.querySelector("h3").textContent;
-  }
-
-  function updateLanguage(language) {
-    if (language === displayedLanguage) return;
-    if (language === "de" || portfolioTranslations[language]) {
-      showLanguage(language);
-      return;
-    }
-    return portfolioMedia.loadScript("translations/" + language + ".js").then(() => {
-      if (portfolioPreferences.read().language === language) showLanguage(language);
-    }).catch(() => {
-      if (portfolioPreferences.read().language === language) {
-        for (const select of languageSelects) select.value = displayedLanguage;
-      }
-    });
-  }
+  });
 
   function renderPreferences() {
     const preferences = portfolioPreferences.read();
     const { palette, mode, language, glass } = preferences;
     paletteSelect.value = palette;
     paletteSelect.disabled = glass;
-    for (const select of languageSelects) select.value = language;
     for (const input of switches) input.checked = preferences[input.name];
     stickyNavControl.hidden = !glass;
     glassControls.hidden = !glass;
@@ -160,8 +99,6 @@ const portfolioTranslations = Object.create(null);
     for (const option of modeOptions) option.checked = option.value === mode;
     themeColor.content = getComputedStyle(root).getPropertyValue("--surface").trim();
     updateGlass();
-
-    return updateLanguage(language);
   }
 
   function setMenu(open) {
@@ -211,9 +148,6 @@ const portfolioTranslations = Object.create(null);
   paletteSelect.addEventListener("change", () => {
     portfolioPreferences.update({ palette: paletteSelect.value });
   });
-  for (const select of languageSelects) {
-    select.addEventListener("change", () => portfolioPreferences.update({ language: select.value }));
-  }
   for (const input of switches) {
     input.addEventListener("change", () => portfolioPreferences.update({ [input.name]: input.checked }));
   }
@@ -234,19 +168,18 @@ const portfolioTranslations = Object.create(null);
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const navigate = createPortfolioNavigation(navigation, header, { closeMenu: () => setMenu(false), mobileNavigation, reducedMotion });
-  portfolioGallery.mountImageViewer(reducedMotion);
+  portfolioGallery.mountImageViewer();
   const tiltProperties = ["--tilt-x", "--tilt-y", "--light-x", "--light-y", "--light-angle"];
   let pointer;
   let frame;
   let reflection;
   let reflectionModule;
-  const skillDetailsKey = "portfolio-skill-details-seen";
-  let detailsLearned = portfolioMotion.readFlag(skillDetailsKey);
+  let detailsLearned = portfolioStorage.hasSeen("skills");
   function markSkillDetailsLearned(scope = document) {
     for (const section of scope.querySelectorAll(".skills-panel")) section.classList.add("details-learned");
   }
-  window.addEventListener("storage", (event) => {
-    if (event.key === skillDetailsKey && event.newValue === "1") {
+  window.addEventListener("storage", () => {
+    if (!detailsLearned && portfolioStorage.hasSeen("skills")) {
       detailsLearned = true;
       markSkillDetailsLearned();
     }
@@ -404,7 +337,7 @@ const portfolioTranslations = Object.create(null);
     if (!detailsLearned) {
       detailsLearned = true;
       markSkillDetailsLearned();
-      portfolioMotion.writeFlag(skillDetailsKey);
+      portfolioStorage.markSeen("skills");
     }
     currentSkill = card;
     leavingSkill = false;
@@ -491,16 +424,15 @@ const portfolioTranslations = Object.create(null);
   portfolioMedia.watchPortrait(document);
   document.addEventListener("portfolio:intro-content", ({ detail: intro }) => {
     const scenes = intro.querySelector(".intro-scenes");
-    applyLanguage(displayedLanguage, bindTranslations(intro.querySelector(".intro-about")));
-    applyLanguage(displayedLanguage, bindTranslations(scenes));
+    portfolioLocale.bind(intro.querySelector(".intro-about"));
+    portfolioLocale.bind(scenes);
     translateGalleries.push(portfolioGallery.mount(scenes));
     bindCards(scenes);
     portfolioMedia.watchPortrait(intro);
     portfolioMedia.watchPreviews(intro);
   });
 
-  const firstLanguage = renderPreferences();
-  firstLanguage?.then(() => root.removeAttribute("data-locale-loading"));
+  renderPreferences();
   portfolioMotion.start();
   started = true;
   watchMainMedia();

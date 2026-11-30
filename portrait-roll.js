@@ -22,6 +22,7 @@ export function mountPortraitRolls() {
     pigment: { value: new Color() },
     photo: { value: null },
     photoReady: { value: 0 },
+    photoAspect: { value: 1 },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -59,6 +60,7 @@ export function mountPortraitRolls() {
       uniform vec3 pigment;
       uniform sampler2D photo;
       uniform float photoReady;
+      uniform float photoAspect;
       varying vec2 sheetUV;
       varying vec3 sheetNormal;
 
@@ -80,8 +82,7 @@ export function mountPortraitRolls() {
 
         vec3 color = pearl;
         if (photoReady > .5 && opening > .12) {
-          float portraitAspect = .75;
-          vec2 crop = vec2(min(1.0, viewAspect / portraitAspect), min(1.0, portraitAspect / viewAspect));
+          vec2 crop = vec2(min(1.0, viewAspect / photoAspect), min(1.0, photoAspect / viewAspect));
           vec2 pictureUV = sheetUV * crop + (1.0 - crop) * vec2(.5, .82);
           vec3 picture = texture2D(photo, pictureUV).rgb;
           float uncoiling = smoothstep(.12, .83, opening);
@@ -204,6 +205,7 @@ export function mountPortraitRolls() {
     texture.colorSpace = SRGBColorSpace;
     texture.needsUpdate = true;
     uniforms.photo.value = texture;
+    uniforms.photoAspect.value = image.naturalWidth / image.naturalHeight;
     uniforms.photoReady.value = 1;
     queue();
   }

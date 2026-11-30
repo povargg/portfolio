@@ -684,6 +684,112 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   background: var(--surface);
 }
 
+.legal-header, .legal-page {
+  width: min(100%, 50rem);
+  margin-inline: auto;
+}
+
+.legal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding: .5rem clamp(.75rem, 3vw, 1.5rem);
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1rem 1rem;
+}
+
+.legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.legal-links a, .legal-page a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.legal-links a[aria-current="page"] {
+  text-decoration-thickness: .15em;
+}
+
+.legal-language:not([hidden]) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin-inline-start: auto;
+}
+
+.legal-language select {
+  min-height: 2.5rem;
+  padding-inline: .5rem;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.legal-page {
+  margin-block: .75rem 2rem;
+  overflow-wrap: anywhere;
+}
+
+.legal-page h1, .legal-page h2 {
+  color: var(--heading);
+}
+
+.legal-page h1 {
+  font-size: clamp(1.8rem, 6vw, 3.25rem);
+}
+
+.legal-page h2 {
+  font-size: clamp(1.12rem, 3.5vw, 1.45rem);
+}
+
+.legal-page section {
+  margin-block-start: 2rem;
+}
+
+.legal-page p, .legal-page address {
+  margin-block-start: .65rem;
+}
+
+.legal-page address {
+  display: grid;
+  gap: .2rem;
+  font-style: normal;
+}
+
+.legal-page .legal-draft {
+  margin-block-start: 1.25rem;
+  padding: .65rem 1rem;
+  border-radius: .65rem;
+  background: var(--surface-raised);
+}
+
+.legal-storage-controls {
+  min-inline-size: 0;
+  margin: 1rem 0 0;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.legal-storage-controls label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
 .section-heading {
   display: flex;
   flex-wrap: wrap;
@@ -821,17 +927,76 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   grid-area: art;
 }
 
-.effect-gallery .image-preview {
+.feature--chromatical {
+  background: var(--secondary-panel);
+  border-color: color-mix(in srgb, var(--link) 63%, var(--line));
+}
+
+.chromatical-heading {
+  max-width: 60rem;
+}
+
+.chromatical-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+  margin: 1.3rem 0;
+}
+
+.chromatical-notes > div {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: .85rem;
+  min-width: 0;
+}
+
+.chromatical-notes h4 {
+  margin-bottom: .35rem;
+}
+
+.chromatical-credit {
+  margin-top: .7rem;
+  font-size: .82rem;
+}
+
+.effect-gallery .image-preview, .slide-gallery .image-preview {
   position: relative;
+}
+
+.effect-gallery .image-preview {
   aspect-ratio: 43 / 18;
 }
 
-.effect-gallery img {
+.effect-gallery img, .slide-gallery img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.gallery-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.slide-gallery .image-preview {
+  aspect-ratio: 3440 / 1417;
+  background: #101321;
+  touch-action: pan-y pinch-zoom;
+}
+
+.gallery-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .8rem;
+}
+
+.gallery-caption [data-gallery-position] {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .effect-controls {
@@ -1052,7 +1217,7 @@ figcaption {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.8rem;
 }
 
@@ -1263,6 +1428,10 @@ figcaption {
 }
 
 @media (max-width: 40rem) {
+  .chromatical-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .wrap {
     width: calc(100% - 0.8rem);
   }
@@ -1300,6 +1469,12 @@ figcaption {
 
   .dotfiles-grid, .background-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 30.01rem) and (max-width: 58rem) {
+  .skills-grid .skill-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

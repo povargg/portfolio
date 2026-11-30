@@ -30,9 +30,8 @@
 }
 
 .intro-scenes {
-  position: absolute;
-  inset: max(.65rem, env(safe-area-inset-top)) max(.65rem, env(safe-area-inset-right))
-    max(3.8rem, calc(env(safe-area-inset-bottom) + 3rem)) max(.65rem, env(safe-area-inset-left));
+  position: relative;
+  margin-block: .65rem;
   pointer-events: none;
 }
 
@@ -75,9 +74,6 @@
 }
 
 .intro-step {
-  position: absolute;
-  bottom: max(.7rem, env(safe-area-inset-bottom));
-  left: 50%;
   min-height: 2.55rem;
   padding: .38rem 1.2rem;
   border: 1px solid var(--line);
@@ -87,7 +83,6 @@
   box-shadow: 0 .25rem .9rem #19122445;
   font-size: .9rem;
   font-weight: 700;
-  transform: translateX(-50%);
   cursor: pointer;
 }
 

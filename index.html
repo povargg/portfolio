@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n-content="metadata" content="Taras Shybaievs Portfolio für ein duales Studium in der IT. Mit Linux-Dotfiles, UltimateDesktopEffects und Einblicken in seine Webentwicklung.">
+  <meta name="description" data-i18n-content="metadata" content="Taras Shybaievs Portfolio für ein duales IT-Studium mit Windows-Apps, Linux-Dotfiles, Webprojekten und einem Minecraft-Modpack.">
   <meta name="theme-color" content="#faf4e9">
   <title data-i18n="documentTitle">Taras Shybaiev | Portfolio</title>
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="effects.css">
   <link rel="stylesheet" href="motion.css">
+  <script defer src="localization.js"></script>
+  <script defer src="storage-preferences.js"></script>
   <script defer src="media.js"></script>
   <script defer src="motion.js"></script>
   <script defer src="gallery.js"></script>
@@ -46,12 +48,18 @@
           </div>
         </div>
         <div class="intro-about"></div>
-        <button class="intro-next" type="button" data-i18n="introScroll">Scrollen, um fortzufahren</button>
       </div>
       <div class="intro-scenes"></div>
-      <button class="intro-step" type="button" hidden>
-        <span data-i18n="introAdvance">Weiter</span><span data-i18n="introFinish" hidden>Zum Portfolio</span>
-      </button>
+      <div class="intro-actions">
+        <button class="intro-next" type="button" data-i18n="introScroll">Scrollen oder klicken</button>
+        <button class="intro-step" type="button" hidden>
+          <span data-i18n="introAdvance">Weiter</span><span data-i18n="introFinish" hidden>Zum Portfolio</span>
+        </button>
+        <nav class="legal-links intro-legal" aria-label="Rechtliches" data-i18n-label="legalNavigation">
+          <a href="impressum.html" data-i18n="legalImprint">Impressum</a>
+          <a href="datenschutz.html" data-i18n="legalPrivacy">Datenschutz</a>
+        </nav>
+      </div>
     </div>
   </section>
 
@@ -169,11 +177,11 @@
       <div class="about-row">
         <details class="portrait-reveal">
           <summary aria-label="Porträt von Taras Shybaiev ein- oder ausblenden" data-i18n-label="portrait">
-            <img width="1086" height="1448" alt="Porträt von Taras Shybaiev" data-i18n-alt="portraitAlt">
+            <img width="914" height="1280" alt="Porträt von Taras Shybaiev" data-i18n-alt="portraitAlt">
           </summary>
         </details>
         <div class="about-copy">
-          <p data-i18n="intro">Hallo, ich bin Taras und 19 Jahre alt. Ich bin ein enthusiastischer Programmierer und habe diese Webseite erstellt, um alles zu zeigen, was ich bisher in meinem Leben programmiert oder konfiguriert habe. Meine Erfahrung erstreckt sich auf unterschiedliche Bereiche, da ich alles Mögliche ausprobieren wollte. Jetzt bin ich mir absolut sicher, dass es die richtige Entscheidung war, mich mit Programmieren und PCs zu beschäftigen.</p>
+          <p data-i18n="intro">Hallo, ich bin Taras und 19 Jahre alt. Mich interessiert, wie Software funktioniert und wie man sich einen Rechner so einrichtet, dass er zur eigenen Arbeitsweise passt. Auf dieser Seite gibt es dazu Apps für Windows, Linux-Konfigurationen, Webseiten und ein Minecraft-Modpack.</p>
         </div>
       </div>
 
@@ -190,6 +198,7 @@
       <div class="project-shortcuts" role="group" aria-label="Projektübersicht" data-i18n-label="projectShortcuts">
         <a href="#ultimate-desktop-effects">Desktop Effects</a>
         <a href="#windock">WinDock</a>
+        <a href="#chromatical-awakening">Chromatical Awakening</a>
         <a href="#linux-dotfiles" data-i18n="dotfilesShortcut">Dotfiles</a>
         <a href="#portfolio-webseite" data-i18n="websites">Webseiten</a>
         <button type="button" disabled title="Details folgen" data-i18n-title="detailsPending">Ryoku Arch</button>
@@ -212,22 +221,22 @@
               <p class="eyebrow">Windows · C++17 · DirectX</p>
             </div>
             <h3 id="windows-titel">UltimateDesktop<wbr>Effects</h3>
-            <p data-i18n="windowsDescription">Schnee, Regen, fallende Blätter und Halloween für Windows 10 und 11. Schnee bleibt auf Fenstern liegen, Regen sammelt sich an der Taskleiste und im Halloween-Modus seilen sich Pixelspinnen ab. Jeder Effekt hat eigene Einstellungen und lässt sich über das Symbol im Infobereich auswählen.</p>
-            <p><span data-i18n="windowsCredit">Die Modi für Regen, Blätter und Halloween habe ich entwickelt und in einer App zusammengeführt. Die Grundlage für das Windows-Overlay und den Schnee war</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">LayerSnow von flipkips</a>.</p>
+            <p data-i18n="windowsDescription">Auf dem Desktop bleibt Schnee auf Fenstern liegen, Regen sammelt sich an der Taskleiste und Laub fällt über den Bildschirm. An Halloween seilen sich Pixelspinnen ab. Die Effekte lassen sich über das Symbol im Infobereich wechseln und einzeln einstellen. Die App läuft unter Windows 10 und 11.</p>
+            <p><span data-i18n="windowsCredit">Regen, Laub und Halloween sind eigene Erweiterungen. Das Windows-Overlay und der Schnee basieren auf</span> <a href="https://github.com/flipkips/desktop-snow-overlay" target="_blank" rel="noopener noreferrer" data-i18n="layerSnow">LayerSnow von flipkips</a>.</p>
             <div class="action-row">
               <a class="button button--dark" href="https://github.com/povargg/UltimateDesktopEffects/releases/latest/download/UltimateDesktopEffects.exe" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="windowsDownload">Windows-Download</span>
               </a>
             </div>
           </div>
-          <div class="windows-art effect-gallery">
+          <div class="windows-art effect-gallery" data-gallery>
             <figure>
               <button class="image-preview" type="button" aria-haspopup="dialog" aria-label="Bildschirmfoto vergrößern" data-i18n-label="desktopPreviewOpen">
                 <img data-image="desktop-snow.webp" width="2408" height="1008" decoding="async" alt="Bildschirmfoto · Schnee">
                 <noscript><img src="assets/compact/desktop-snow.webp" width="1320" height="553" loading="lazy" alt="Bildschirmfoto · Schnee"></noscript>
               </button>
               <figcaption>
-                <span data-i18n="desktopPreview">Bildschirmfoto</span> · <span class="effect-caption" aria-live="polite">Schnee</span>
+                <span data-i18n="desktopPreview" data-caption-label>Bildschirmfoto</span> · <span class="effect-caption" data-current-slide aria-live="polite">Schnee</span>
               </figcaption>
             </figure>
             <div class="effect-controls">
@@ -237,10 +246,10 @@
                 <input id="desktop-effect" type="range" min="0" max="3" value="0" aria-valuetext="Schnee">
               </div>
               <div class="effect-options" role="group" aria-label="Effekt für die Vorschau" data-i18n-label="desktopEffect">
-                <button type="button" data-effect="snow" aria-pressed="true" data-i18n="effectSnow">Schnee</button>
-                <button type="button" data-effect="rain" aria-pressed="false" data-i18n="effectRain">Regen</button>
-                <button type="button" data-effect="leaves" aria-pressed="false" data-i18n="effectLeaves">Blätter</button>
-                <button type="button" data-effect="halloween" aria-pressed="false" data-i18n="effectHalloween">Halloween</button>
+                <button type="button" data-slide="desktop-snow.webp" data-effect="snow" aria-pressed="true" data-i18n="effectSnow">Schnee</button>
+                <button type="button" data-slide="desktop-rain.webp" data-effect="rain" aria-pressed="false" data-i18n="effectRain">Regen</button>
+                <button type="button" data-slide="desktop-leaves.webp" data-effect="leaves" aria-pressed="false" data-i18n="effectLeaves">Blätter</button>
+                <button type="button" data-slide="desktop-halloween.webp" data-effect="halloween" aria-pressed="false" data-i18n="effectHalloween">Halloween</button>
               </div>
             </div>
           </div>
@@ -253,10 +262,76 @@
               <p class="eyebrow">Windows 11 · Rust · Win32</p>
             </div>
             <h3 id="windock-titel">WinDock</h3>
-            <p data-i18n="windockDescription">Ein anpassbares Dock und ein Tastatur-Launcher für Windows 11. Mit Alt + Leertaste kann ich Apps, Dateien und offene Fenster finden. Ich habe das Dock um Farbpaletten und konfigurierbares Liquid Glass erweitert.</p>
-            <p><span data-i18n="windockCredit">Für mein eigenes Windows-Setup habe ich</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="windockUpstream">Wisp von Sumir Seth</a> <span data-i18n="windockCreditEnd">als Fork weiterentwickelt.</span></p>
+            <p data-i18n="windockDescription">WinDock bringt ein anpassbares Dock und eine Schnellsuche für Windows 11 mit. Alt + Leertaste öffnet die Suche nach Apps, Dateien und offenen Fenstern. Für das Dock stehen Farbpaletten und ein einstellbarer Liquid-Glass-Effekt zur Verfügung.</p>
+            <p><span data-i18n="windockCredit">WinDock ist ein Fork von</span> <a href="https://github.com/SumirSeth/wisp" target="_blank" rel="noopener noreferrer" data-i18n="windockUpstream">Wisp von Sumir Seth</a> <span data-i18n="windockCreditEnd">für ein eigenes Windows-Setup.</span></p>
           </div>
           <a class="button button--dark" href="https://github.com/povargg/WinDock/releases/latest/download/windock-x64.exe" target="_blank" rel="noopener noreferrer" data-i18n="windowsDownload">Windows-Download</a>
+        </article>
+
+        <article id="chromatical-awakening" class="feature feature--chromatical" aria-labelledby="chromatical-titel">
+          <header class="chromatical-heading">
+            <p class="eyebrow">Minecraft Java Edition · 1.7.10</p>
+            <h3 id="chromatical-titel">Chromatical Awakening</h3>
+            <p data-i18n="chromaDescription">ChromatiCraft, Botania, Thaumcraft und Ars Magica 2 teilen sich eine Spielwelt. Auf dem Weg durch Wälder und Dungeons lernt man neue Zauber, löst magische Rätsel und trifft auf Kreaturen wie Minotauren und Drachen.</p>
+          </header>
+          <div class="chromatical-notes">
+            <div>
+              <h4 data-i18n="chromaIntegration">Mod-Kompatibilität</h4>
+              <p data-i18n="chromaIntegrationText">Einige Mods nutzten dieselben IDs für unterschiedliche Gegenstände, Verzauberungen oder Tränke. Die Belegung ist so angepasst, dass sich die Mods gemeinsam laden lassen.</p>
+            </div>
+            <div>
+              <h4 data-i18n="chromaPresentation">Ladebildschirm, Menü und Musik</h4>
+              <p data-i18n="chromaPresentationText">Das Modpack hat einen eigenen Ladebildschirm und ein eigenes Hauptmenü. Die Musik ist eigens für die Zusammenstellung ausgewählt.</p>
+            </div>
+          </div>
+          <div class="slide-gallery" data-gallery role="group" aria-label="Bilder aus Chromatical Awakening" data-i18n-label="chromaGallery">
+            <figure>
+              <div class="gallery-stage">
+                <button class="image-preview" type="button" aria-haspopup="dialog" aria-label="Bildschirmfoto vergrößern" data-i18n-label="desktopPreviewOpen">
+                  <img data-image="chromatical/loading.webp" width="3440" height="1417" decoding="async" alt="Ladebildschirm mit Fortschrittsbalken">
+                  <noscript><img src="assets/compact/chromatical/loading.webp" width="1280" height="527" loading="lazy" alt="Ladebildschirm mit Fortschrittsbalken"></noscript>
+                </button>
+                <button class="gallery-arrow" data-gallery-step="-1" type="button" aria-label="Vorheriges Bild" data-i18n-label="galleryPrevious" hidden>
+                  <span aria-hidden="true"></span>
+                </button>
+                <button class="gallery-arrow" data-gallery-step="1" type="button" aria-label="Nächstes Bild" data-i18n-label="galleryNext" hidden>
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption class="gallery-caption" aria-live="polite" aria-atomic="true">
+                <span data-gallery-position>1 / 19</span>
+              </figcaption>
+            </figure>
+            <div class="effect-controls">
+              <label class="visually-hidden" for="chromatical-slide" data-i18n="galleryChoose">Bild auswählen</label>
+              <div class="effect-range">
+                <span class="effect-slider-track" aria-hidden="true"></span>
+                <input id="chromatical-slide" type="range" min="0" max="18" value="0">
+              </div>
+            </div>
+            <ol hidden>
+              <li data-slide="chromatical/loading.webp" data-i18n="chromaLoading">Ladebildschirm mit Fortschrittsbalken</li>
+              <li data-slide="chromatical/menu.webp" data-i18n="chromaMenu">Sternenhimmel im Hauptmenü</li>
+              <li data-slide="chromatical/forest-moon.webp" data-i18n="chromaForestMoon">Waldlichtung unter einem Regenbogen und dem Mond</li>
+              <li data-slide="chromatical/rainbow-cliffs.webp" data-i18n="chromaCliffs">Steile Felsen und schwebende Inseln unter einem Regenbogen</li>
+              <li data-slide="chromatical/glowing-pillar.webp" data-i18n="chromaGlowingPillar">Leuchtende Partikel über einer Säule am Wasser</li>
+              <li data-slide="chromatical/villagers.webp" data-i18n="chromaVillagers">Zwei Dorfbewohner vor einem Haus</li>
+              <li data-slide="chromatical/village-sheep.webp" data-i18n="chromaVillageSheep">Schafe neben den Marktständen im Dorf</li>
+              <li data-slide="chromatical/hillside-tree.webp" data-i18n="chromaHillsideTree">Ein hoher Baum auf einer Blumenwiese</li>
+              <li data-slide="chromatical/stone-well.webp" data-i18n="chromaStoneWell">Steinbrunnen zwischen alten Mauern</li>
+              <li data-slide="chromatical/spider-spawner.webp" data-i18n="chromaSpiderSpawner">Spinnen und eine Truhe in einem Ziegelverlies</li>
+              <li data-slide="chromatical/dungeon-hellhound.webp" data-i18n="chromaDungeonHellhound">Ein Höllenhund zwischen Truhen im Verlies</li>
+              <li data-slide="chromatical/hellhound-encounter.webp" data-i18n="chromaHellhoundEncounter">Zwei Höllenhunde und ein Zombie im Verlies</li>
+              <li data-slide="chromatical/dungeon-chest.webp" data-i18n="chromaDungeonChest">Geöffnete Truhe mit Beute im Verlies</li>
+              <li data-slide="chromatical/ethereal-barrier.webp" data-i18n="chromaEtherealBarrier">Ethereal Barrier im Handbuch von ChromatiCraft</li>
+              <li data-slide="chromatical/research.webp" data-i18n="chromaResearch">Forschungsbaum mit magischen Gegenständen</li>
+              <li data-slide="chromatical/forest-cabin.webp" data-i18n="chromaForestCabin">Holzhütte am Waldrand bei Sonnenuntergang</li>
+              <li data-slide="chromatical/village-panorama.webp" data-i18n="chromaVillagePanorama">Blick über ein Dorf im Wald</li>
+              <li data-slide="chromatical/village-armor.webp" data-i18n="chromaVillageArmor">Spielfigur in Rüstung am Dorfplatz</li>
+              <li data-slide="chromatical/forest-spark.webp" data-i18n="chromaForestSpark">Lichtfunke auf einer Waldlichtung</li>
+            </ol>
+          </div>
+          <p class="chromatical-credit" data-i18n="chromaCredit">Inoffizielles Fanprojekt für Minecraft. Es besteht keine Verbindung zu Mojang oder Microsoft.</p>
         </article>
 
         <article id="linux-dotfiles" class="feature feature--linux" aria-labelledby="linux-titel">
@@ -264,8 +339,8 @@
             <div class="feature-copy">
               <p class="eyebrow">Linux · Lua · RON</p>
               <h3 id="linux-titel" data-i18n="dotfilesTitle">Linux-Dotfiles</h3>
-              <p data-i18n="dotfilesDescription">Meine Konfigurationen für Neovim, den Musikplayer rmpc und das Terminal. Im Repository stehen auch die Einstellungen für Kitty, fish und Starship auf Basis der Dotfiles von end-4 sowie eigene Abschnitte für MPD und CAVA.</p>
-              <p data-i18n="dotfilesGuide">Die Konfigurationen und die Anleitung findest du auf meinem GitHub-Profil, das unten auf der Seite verlinkt ist.</p>
+              <p data-i18n="dotfilesDescription">Das Repository sammelt Einstellungen für Neovim, den Musikplayer rmpc und das Terminal. Kitty, fish und Starship bauen auf den Dotfiles von end-4 auf. Für MPD und CAVA gibt es eigene Konfigurationen.</p>
+              <p data-i18n="dotfilesGuide">Die Anleitung auf GitHub erklärt die Einrichtung.</p>
             </div>
             <div class="action-row">
               <a class="button button--dark" href="https://github.com/povargg/dotfiles" target="_blank" rel="noopener noreferrer">
@@ -285,7 +360,7 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="povvim-titel">POVVIM</h4>
-                <p data-i18n="povvimDescription">Mein Neovim-Setup auf Basis von LazyVim. Mit Neogit und CodeDiff kann ich Änderungen im Editor vergleichen und committen. Für HTML und Markdown nutze ich Live Preview. Build-Aufgaben starte ich direkt aus Neovim über Overseer.</p>
+                <p data-i18n="povvimDescription">POVVIM ist ein Neovim-Setup auf Basis von LazyVim. Neogit und CodeDiff helfen beim Vergleichen und Committen von Änderungen. Live Preview zeigt HTML und Markdown an, und Overseer startet Build-Aufgaben direkt aus dem Editor.</p>
               </div>
             </section>
             <section class="dotfile" aria-labelledby="rmpc-titel">
@@ -298,7 +373,7 @@
               </figure>
               <div class="dotfile-copy">
                 <h4 id="rmpc-titel">rmpc</h4>
-                <p data-i18n="rmpcDescription">Ich habe rmpc für mein end-4-Setup im Gruvbox-Stil eingerichtet. Den grundlegenden Aufbau habe ich beibehalten, eigene Symbole ergänzt und die Reiter auf Japanisch beschriftet. So gefällt es mir einfach besser.</p>
+                <p data-i18n="rmpcDescription">rmpc nutzt ein Gruvbox-Farbschema, das zum end-4-Desktop passt. Dazu kommen eigene Symbole und Reiternamen auf Japanisch im vertrauten Layout des Players.</p>
                 <ul class="palette" aria-label="Farbpalette des rmpc-Themes" data-i18n-label="rmpcPalette">
                   <li><span style="--swatch: #1d2021" aria-hidden="true"></span><code>#1D2021</code></li>
                   <li><span style="--swatch: #665c54" aria-hidden="true"></span><code>#665C54</code></li>
@@ -320,7 +395,7 @@
           <div>
             <p class="eyebrow">Web · HTML · CSS</p>
             <h3 id="web-titel" data-i18n="portfolioTitle">Portfolio-Webseite</h3>
-            <p data-i18n="portfolioDescription">Für meine Bewerbung habe ich diese Seite als eigenes Webprojekt aufgebaut. Den Quellcode findest du auf GitHub.</p>
+            <p data-i18n="portfolioDescription">Dieses Portfolio entstand für die Bewerbung um ein duales IT-Studium. Im Quellcode auf GitHub lässt sich nachlesen, wie Layout, Sprachwechsel und Effekte umgesetzt sind.</p>
           </div>
           <a class="button button--outline" href="https://github.com/povargg/portfolio" target="_blank" rel="noopener noreferrer">
             <span data-i18n="source">Quellcode</span>
@@ -333,8 +408,8 @@
       <div class="section-heading">
         <h2 id="skills-titel" data-i18n="skills">Skills</h2>
         <p class="skill-details-hint" aria-hidden="true">
-          <span class="skill-click-hint" data-i18n="skillDetailsHint">Klicke auf eine Karte für Details.</span>
-          <span class="skill-touch-hint" data-i18n="skillTouchHint">Tippe auf eine Karte für Details.</span>
+          <span class="skill-click-hint" data-i18n="skillDetailsHint">Für Details eine Karte anklicken.</span>
+          <span class="skill-touch-hint" data-i18n="skillTouchHint">Für Details auf eine Karte tippen.</span>
         </p>
       </div>
       <div class="skills-grid">
@@ -345,7 +420,7 @@
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
                   <h3 id="skill-software" data-i18n="skillSoftware">Softwareentwicklung</h3>
-                  <p><span data-i18n="skillSoftwareText">C++17, Win32 und DirectX am Beispiel von</span> <a href="#ultimate-desktop-effects">UltimateDesktopEffects</a>.</p>
+                  <p><span data-i18n="skillSoftwareText">Desktop-Effekte mit C++17, Win32 und DirectX in</span> <a href="#ultimate-desktop-effects">UltimateDesktopEffects</a>.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -362,7 +437,7 @@
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
                   <h3 id="skill-linux">Linux</h3>
-                  <p><span data-i18n="skillLinuxText">Neovim, Shell und Desktop-Konfiguration. Beispiele stehen in den</span> <a href="#linux-dotfiles" data-i18n="dotfilesLink">Linux-Dotfiles</a>.</p>
+                  <p><span data-i18n="skillLinuxText">Editor, Shell und Desktop im Zusammenspiel. Die Einstellungen stehen in den</span> <a href="#linux-dotfiles" data-i18n="dotfilesLink">Linux-Dotfiles</a>.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -379,7 +454,7 @@
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
                   <h3 id="skill-web" data-i18n="skillWeb">Webentwicklung</h3>
-                  <p><span data-i18n="skillWebText">HTML, CSS und responsive Layouts für dieses</span> <a href="#portfolio-webseite" data-i18n="portfolioLink">Portfolio</a>.</p>
+                  <p><span data-i18n="skillWebText">Responsives Layout mit HTML, CSS und JavaScript für dieses</span> <a href="#portfolio-webseite" data-i18n="portfolioLink">Portfolio</a>.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -396,7 +471,7 @@
                 <div class="skill-reflection" aria-hidden="true"></div>
                 <div class="skill-content">
                   <h3 id="skill-git" data-i18n="skillGit">Versionsverwaltung</h3>
-                  <p><span data-i18n="skillGitText">Versionsverwaltung mit Git und Projektdokumentation auf</span> <a href="https://github.com/povargg" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                  <p><span data-i18n="skillGitText">Änderungsverlauf mit Git und Anleitungen auf</span> <a href="https://github.com/povargg" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
                 </div>
               </div>
               <div class="skill-face skill-back" aria-hidden="true">
@@ -406,6 +481,23 @@
           </div>
           <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-git" data-i18n="openSkill">Details anzeigen</button>
         </article>
+        <article class="skill-card" data-skill="modding" aria-labelledby="skill-modding">
+          <div class="skill-shell">
+            <div class="skill-turn">
+              <div class="skill-face skill-front">
+                <div class="skill-reflection" aria-hidden="true"></div>
+                <div class="skill-content">
+                  <h3 id="skill-modding" data-i18n="skillModding">Mod-Integration</h3>
+                  <p><span data-i18n="skillModdingText">Konfiguration und Kompatibilität der Mods in</span> <a href="#chromatical-awakening">Chromatical Awakening</a>.</p>
+                </div>
+              </div>
+              <div class="skill-face skill-back" aria-hidden="true">
+                <div class="skill-reflection" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <button class="skill-enlarge visually-hidden" type="button" aria-haspopup="dialog" aria-describedby="skill-modding" data-i18n="openSkill">Details anzeigen</button>
+        </article>
       </div>
     </section>
 
@@ -413,7 +505,7 @@
       <section id="erfahrung" class="background-panel" aria-labelledby="erfahrung-titel">
         <h2 id="erfahrung-titel" data-i18n="experience">Erfahrung</h2>
         <h3 data-i18n="internship">Webentwicklungspraktikum</h3>
-        <p data-i18n="experienceDescription">Im Praktikum habe ich erste Einblicke in die Webentwicklung bekommen. In eigenen Projekten vertiefe ich auch Themen rund um Linux, Windows und PC-Hardware.</p>
+        <p data-i18n="experienceDescription">Das Praktikum war der Einstieg in die Webentwicklung. Durch eigene Projekte kamen Linux, Windows und die Arbeit mit PC-Hardware dazu.</p>
         <div class="experience-projects">
           <article class="experience-project" aria-labelledby="wolke7-titel">
             <button class="image-preview experience-preview" type="button" aria-haspopup="dialog" aria-label="Vorschau von Wolke 7 vergrößern" data-i18n-label="wolke7PreviewOpen">
@@ -423,7 +515,7 @@
             <div class="experience-project-copy">
               <h3 id="wolke7-titel">Wolke 7</h3>
               <time datetime="2023-10" data-i18n="wolke7Date">Oktober 2023</time>
-              <p data-i18n="wolke7Description">Website für ein Kosmetikstudio in Schwedt/Oder.</p>
+              <p data-i18n="wolke7Description">Webauftritt des Kosmetikstudios Wolke 7 in Schwedt/Oder.</p>
               <a class="text-link experience-site-link" href="https://www.wolke7-schwedt.de/" target="_blank" rel="noopener noreferrer" data-i18n="visitWolke7">Wolke 7 besuchen</a>
             </div>
           </article>
@@ -434,7 +526,7 @@
             </button>
             <div class="experience-project-copy">
               <h3 id="hoeck-titel">Hoeck-Stiftung</h3>
-              <p data-i18n="hoeckDescription">Mitarbeit an der Website einer Stiftung, die Hospizarbeit in Barnim und der Uckermark unterstützt.</p>
+              <p data-i18n="hoeckDescription">Mitarbeit am Webauftritt der Hoeck-Stiftung. Die Stiftung unterstützt die Hospizarbeit in Barnim und der Uckermark.</p>
               <a class="text-link experience-site-link" href="https://www.hoeck-stiftung.de/" target="_blank" rel="noopener noreferrer" data-i18n="visitHoeck">Hoeck-Stiftung besuchen</a>
             </div>
           </article>
@@ -442,14 +534,14 @@
         <article class="experience-project experience-project--archived" aria-labelledby="sohetec-titel">
           <div class="experience-project-copy">
             <h3 id="sohetec-titel">Sohetec</h3>
-            <p data-i18n="sohetecDescription">Ich habe an einer früheren Version der Website mitgearbeitet, die inzwischen ersetzt wurde.</p>
+            <p data-i18n="sohetecDescription">Mitarbeit an einer früheren Fassung des Webauftritts von Sohetec. Die Website wurde inzwischen neu aufgebaut.</p>
           </div>
         </article>
       </section>
       <section id="bildung" class="background-panel background-panel--education" aria-labelledby="bildung-titel">
         <h2 id="bildung-titel" data-i18n="education">Bildung</h2>
         <h3 data-i18n="study">Duales Studium in der IT</h3>
-        <p data-i18n="educationDescription">Im dualen Studium möchte ich Softwareentwicklung vertiefen und das Gelernte direkt in Projekten im Betrieb anwenden.</p>
+        <p data-i18n="educationDescription">Softwareentwicklung soll der Schwerpunkt sein. Was an der Hochschule dazukommt, lässt sich direkt in Projekten im Betrieb anwenden.</p>
       </section>
     </div>
   </main>
@@ -457,30 +549,28 @@
   <footer id="kontakt" class="site-footer">
     <div class="footer-inner">
       <p>© 2026 Taras Shybaiev</p>
+      <nav class="legal-links" aria-label="Rechtliches" data-i18n-label="legalNavigation">
+        <a href="impressum.html" data-i18n="legalImprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="legalPrivacy">Datenschutz</a>
+      </nav>
       <div class="social-links" role="group" aria-label="Social Media" data-i18n-label="socials">
-        <span class="social-item" title="Adresse folgt" data-i18n-title="addressPending">
-          <button class="social-icon" type="button" disabled aria-label="E-Mail (Adresse folgt)" data-i18n-label="emailPending">
+        <span class="social-item">
+          <a class="social-icon" href="mailto:tarasshybaiev@gmail.com" aria-label="E-Mail schreiben" data-i18n-label="contactEmail">
             <img src="assets/icons/gmail.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
             <span class="skill-reflection social-reflection" aria-hidden="true"></span>
-          </button>
+          </a>
         </span>
-        <span class="social-item" title="Link folgt" data-i18n-title="linkPending">
-          <button class="social-icon" type="button" disabled aria-label="WhatsApp (Link folgt)" data-i18n-label="whatsappPending">
-            <img src="assets/icons/whatsapp.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <span class="skill-reflection social-reflection" aria-hidden="true"></span>
-          </button>
-        </span>
-        <span class="social-item" title="Link folgt" data-i18n-title="linkPending">
-          <button class="social-icon" type="button" disabled aria-label="Discord (Link folgt)" data-i18n-label="discordPending">
+        <span class="social-item">
+          <a class="social-icon" href="https://discord.com/users/1491213227420291123" target="_blank" rel="noopener noreferrer" aria-label="Discord-Profil" data-i18n-label="discordProfile">
             <img src="assets/icons/discord.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
             <span class="skill-reflection social-reflection" aria-hidden="true"></span>
-          </button>
+          </a>
         </span>
-        <span class="social-item" title="Link folgt" data-i18n-title="linkPending">
-          <button class="social-icon" type="button" disabled aria-label="Reddit (Link folgt)" data-i18n-label="redditPending">
+        <span class="social-item">
+          <a class="social-icon" href="https://www.reddit.com/user/Raufasetspete/" target="_blank" rel="noopener noreferrer" aria-label="Reddit-Profil" data-i18n-label="redditProfile">
             <img src="assets/icons/reddit.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
             <span class="skill-reflection social-reflection" aria-hidden="true"></span>
-          </button>
+          </a>
         </span>
         <span class="social-item">
           <a class="social-icon" href="https://github.com/povargg" target="_blank" rel="noopener noreferrer" aria-label="GitHub-Profil" data-i18n-label="githubProfile">
@@ -505,39 +595,48 @@
           <div class="skill-detail-notes">
             <section data-skill-details="software" data-emblem="code" hidden>
               <p class="eyebrow">C++17 · Win32 · DirectX</p>
-              <p data-i18n="softwareDetails">Für UltimateDesktopEffects habe ich mehrere Effekte für den Windows-Desktop entwickelt und in einer App gebündelt. Dabei habe ich gelernt, wie Grafik, Fensterverwaltung und eine Bedienung über den Infobereich zusammenkommen.</p>
+              <p data-i18n="softwareDetails">UltimateDesktopEffects bündelt mehrere Desktop-Effekte in einer App. Das Projekt verbindet die Grafik mit der Windows-Fensterverwaltung und den Einstellungen im Infobereich.</p>
               <ul>
-                <li data-i18n="softwareDetailOne">Regen, Laub und Halloween als eigenständige Effekte mit jeweils eigenen Einstellungen.</li>
-                <li data-i18n="softwareDetailTwo">Win32 für das Overlay und die Bedienung. DirectX für das Zeichnen der Effekte.</li>
+                <li data-i18n="softwareDetailOne">Regen, Laub und Halloween lassen sich getrennt konfigurieren.</li>
+                <li data-i18n="softwareDetailTwo">Das Overlay und die Bedienung laufen über Win32. DirectX zeichnet die Effekte.</li>
               </ul>
               <a class="button button--outline" href="#ultimate-desktop-effects">UltimateDesktopEffects</a>
             </section>
             <section data-skill-details="linux" data-emblem="terminal" hidden>
               <p class="eyebrow">Neovim · fish · Kitty · rmpc</p>
-              <p data-i18n="linuxDetails">Unter Linux passe ich meinen Arbeitsplatz so an, dass Editor, Terminal und Desktop gut zusammenspielen. Die Einstellungen sammle ich als Dotfiles, damit ich sie auf einem anderen Rechner wiederverwenden kann.</p>
+              <p data-i18n="linuxDetails">Die Dotfiles halten die Einstellungen für Editor, Terminal und Desktop zusammen. So lässt sich das Setup auch auf einem weiteren Rechner einrichten.</p>
               <ul>
-                <li data-i18n="linuxDetailOne">POVVIM bündelt meine Werkzeuge für Code, Git und Build-Aufgaben in Neovim.</li>
-                <li data-i18n="linuxDetailTwo">Für rmpc habe ich ein Gruvbox-Farbschema, eigene Symbole und japanische Reiterbeschriftungen eingerichtet.</li>
+                <li data-i18n="linuxDetailOne">POVVIM bündelt Bearbeitung, Git und Build-Aufgaben in Neovim.</li>
+                <li data-i18n="linuxDetailTwo">rmpc verwendet eine Gruvbox-Palette, eigene Symbole und japanische Reiternamen.</li>
               </ul>
               <a class="button button--outline" href="#linux-dotfiles" data-i18n="dotfilesTitle">Linux-Dotfiles</a>
             </section>
             <section data-skill-details="web" data-emblem="web" hidden>
               <p class="eyebrow">HTML · CSS · JavaScript · Three.js</p>
-              <p data-i18n="webDetails">Dieses Portfolio ist mein praktisches Webprojekt. Ich baue und teste responsive Ansichten, dreisprachige Inhalte und Interaktionen für Maus, Tastatur und Touch.</p>
+              <p data-i18n="webDetails">Das Layout passt sich dem Bildschirm an. Die Texte sind auf Deutsch, Englisch und Russisch verfügbar, und die Website lässt sich mit Maus, Tastatur und Touch bedienen.</p>
               <ul>
-                <li data-i18n="webDetailOne">Das Layout und die Bedienelemente entstehen mit HTML und CSS. JavaScript verwaltet Einstellungen, Sprache und interaktive Ansichten.</li>
-                <li data-i18n="webDetailTwo">Mit Three.js programmiere ich Shader für Glas, Reflexionen und animierte Oberflächen.</li>
+                <li data-i18n="webDetailOne">HTML und CSS bestimmen Layout und Bedienelemente. JavaScript setzt Sprachwechsel, Einstellungen und interaktive Ansichten um.</li>
+                <li data-i18n="webDetailTwo">Shader in Three.js erzeugen Glas, Reflexionen und bewegte Oberflächen.</li>
               </ul>
               <a class="button button--outline" href="#portfolio-webseite" data-i18n="portfolioTitle">Portfolio-Webseite</a>
             </section>
             <section data-skill-details="git" data-emblem="account_tree" hidden>
               <p class="eyebrow">Git · GitHub · Neogit</p>
-              <p data-i18n="gitDetails">Ich nutze Git, um Änderungen an Apps, Konfigurationen und dieser Website nachvollziehbar zu machen. Auf GitHub halte ich den Quellcode und Anleitungen zu meinen Projekten fest.</p>
+              <p data-i18n="gitDetails">Git hält Änderungen an Apps, Konfigurationen und der Website fest. GitHub sammelt die Quelltexte und Anleitungen zu den Projekten.</p>
               <ul>
-                <li data-i18n="gitDetailOne">In Neovim prüfe ich Änderungen mit Neogit und CodeDiff, bevor ich sie übernehme.</li>
-                <li data-i18n="gitDetailTwo">In den Repositories dokumentiere ich Einrichtung und Bedienung und stelle bei Bedarf Downloads bereit.</li>
+                <li data-i18n="gitDetailOne">Mit Neogit und CodeDiff lassen sich Änderungen vor dem Commit in Neovim prüfen.</li>
+                <li data-i18n="gitDetailTwo">Die Repositories enthalten Anleitungen zur Einrichtung und je nach Projekt auch Downloads.</li>
               </ul>
               <a class="button button--outline" href="https://github.com/povargg?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="repositories">Alle Repositories</a>
+            </section>
+            <section data-skill-details="modding" data-emblem="code" hidden>
+              <p class="eyebrow">Minecraft Java Edition · 1.7.10</p>
+              <p data-i18n="moddingDetails">Bei Chromatical Awakening mussten die Einstellungen vieler Mods zusammenpassen. Die Konflikte wurden in den Konfigurationen gelöst, damit die Mods in einer gemeinsamen Spielwelt laufen.</p>
+              <ul>
+                <li data-i18n="moddingDetailOne">Doppelt belegte IDs für Gegenstände, Verzauberungen und Tränke wurden neu vergeben.</li>
+                <li data-i18n="moddingDetailTwo">Ladebildschirm und Hauptmenü gestaltet und Musik für das Modpack ausgewählt.</li>
+              </ul>
+              <a class="button button--outline" href="#chromatical-awakening">Chromatical Awakening</a>
             </section>
           </div>
         </div>
@@ -550,13 +649,22 @@
     </div>
   </dialog>
 
-  <dialog class="image-dialog" aria-labelledby="image-dialog-caption">
+  <dialog class="image-dialog" aria-label="Bildvorschau" data-i18n-label="imagePreview">
     <figure class="image-view">
       <button class="header-control image-close" type="button" aria-label="Bild schließen" data-i18n-label="closePreview" autofocus>
         <span class="material-symbol" aria-hidden="true">close</span>
       </button>
-      <figcaption id="image-dialog-caption"></figcaption>
+      <figcaption class="gallery-caption" aria-live="polite" aria-atomic="true">
+        <span data-current-slide></span>
+        <span data-gallery-position hidden></span>
+      </figcaption>
     </figure>
+    <button class="gallery-arrow image-arrow" data-gallery-step="-1" type="button" aria-label="Vorheriges Bild" data-i18n-label="galleryPrevious" hidden>
+      <span aria-hidden="true"></span>
+    </button>
+    <button class="gallery-arrow image-arrow" data-gallery-step="1" type="button" aria-label="Nächstes Bild" data-i18n-label="galleryNext" hidden>
+      <span aria-hidden="true"></span>
+    </button>
   </dialog>
 </body>
 </html>

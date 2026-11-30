@@ -17,6 +17,7 @@
 .skill-card:nth-child(2) { --card-accent: var(--secondary); }
 .skill-card:nth-child(3) { --card-accent: color-mix(in srgb, var(--link) 52%, var(--primary)); }
 .skill-card:nth-child(4) { --card-accent: color-mix(in srgb, var(--warm) 55%, var(--secondary)); }
+.skill-card:nth-child(5) { --card-accent: color-mix(in srgb, var(--primary) 60%, var(--link)); }
 
 .js .skill-card {
   cursor: pointer;
@@ -404,6 +405,62 @@
   margin: .45rem .65rem;
   color: var(--ink);
   text-align: center;
+}
+
+.gallery-arrow {
+  position: absolute;
+  z-index: 2;
+  inset: 50% auto auto clamp(.35rem, 1.3vw, 1rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #edeaff70;
+  border-radius: .8rem;
+  background: #121522db;
+  color: #faf8ff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.gallery-arrow:not([hidden]) { display: grid; place-items: center; }
+.gallery-arrow:hover { background: #32374f; }
+.gallery-arrow:focus-visible { outline-color: #faf8ff; outline-offset: 2px; }
+
+.gallery-arrow[data-gallery-step="1"] {
+  inset-inline: auto clamp(.35rem, 1.3vw, 1rem);
+}
+
+.gallery-arrow > span {
+  width: .62rem;
+  height: .62rem;
+  border-block-start: 2px solid currentColor;
+  border-inline-start: 2px solid currentColor;
+  transform: translateX(.12rem) rotate(-45deg);
+}
+
+.gallery-arrow[data-gallery-step="1"] > span {
+  transform: translateX(-.12rem) rotate(135deg);
+}
+
+.image-dialog.is-slideshow {
+  width: min(calc(100% - 1.1rem), 112rem);
+}
+
+.image-dialog.is-slideshow .image-view {
+  touch-action: pan-y pinch-zoom;
+}
+
+.image-dialog.is-slideshow img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: min(81svh, 60rem);
+  background: #101321;
+}
+
+.image-dialog.is-slideshow figcaption {
+  justify-self: stretch;
+  text-align: start;
 }
 
 .image-close {

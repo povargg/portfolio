@@ -53,7 +53,10 @@ const portfolioIntroStory = (() => {
     typewriter.append(complete, typed);
     bio.append(copy);
 
-    const scenes = ["ultimate-desktop-effects", "windock", "linux-dotfiles", "portfolio-webseite", "skills", "erfahrung", "bildung", "kontakt"]
+    const scenes = [
+      "ultimate-desktop-effects", "windock", "chromatical-awakening", "linux-dotfiles",
+      "portfolio-webseite", "skills", "erfahrung", "bildung", "kontakt",
+    ]
       .map((id) => cloneScene(document.getElementById(id)));
     stage.querySelector(".intro-scenes").append(...scenes);
     const end = sceneStart + (scenes.length + .63) * sceneLength;
@@ -137,11 +140,14 @@ const portfolioIntroStory = (() => {
         introOptions.inert = optionsOpacity === 0;
         bio.inert = showBio < .78;
         next.classList.toggle("is-faint", hint < .07);
+        const focused = document.activeElement;
         chapterButton.hidden = showBio < .76;
-        if (hint < .07 && !chapterButton.hidden && document.activeElement === next) {
+        next.hidden = !chapterButton.hidden;
+        if (next.hidden && focused === next) {
           chapterButton.focus({ preventScroll: true });
+        } else if (chapterButton.hidden && focused === chapterButton) {
+          next.focus({ preventScroll: true });
         }
-        next.inert = hint < .07 && !chapterButton.hidden;
       }
 
       if (showBio > .32 && typingAt === undefined) {
@@ -180,7 +186,10 @@ const portfolioIntroStory = (() => {
       window.scrollTo({ top: point * stage.clientHeight, behavior: reducedMotion.matches ? "instant" : "smooth" });
     }
 
-    next.addEventListener("click", () => scrollToUnits((units < .43 ? .31 : .80) * openingLength), { signal });
+    next.addEventListener("click", () => {
+      const atName = window.scrollY >= .43 * stage.clientHeight;
+      scrollToUnits((atName ? .80 : .31) * openingLength);
+    }, { signal });
     chapterButton.addEventListener("click", () => {
       if (activeScene === scenes.length) finish(true);
       else scrollToUnits(sceneStart + (activeScene + 1) * sceneLength + .02);

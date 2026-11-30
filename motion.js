@@ -1,5 +1,4 @@
 const portfolioMotion = (() => {
-  const introKey = "portfolio-intro-seen";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const compactScreen = matchMedia("(max-width: 42rem), (max-height: 34rem) and (pointer: coarse)");
   const intro = document.querySelector(".welcome-intro");
@@ -13,22 +12,6 @@ const portfolioMotion = (() => {
   let hideTimer;
   let story;
   let leaveIntro;
-
-  function readFlag(key) {
-    try {
-      return localStorage.getItem(key) === "1";
-    } catch {
-      return false;
-    }
-  }
-
-  function writeFlag(key) {
-    try {
-      localStorage.setItem(key, "1");
-    } catch {
-      // The current page still remembers the interaction.
-    }
-  }
 
   function revealContent(content) {
     if (contentObserved || !("IntersectionObserver" in window) || reducedMotion.matches) return;
@@ -53,7 +36,7 @@ const portfolioMotion = (() => {
 
   function start(replay = false) {
     if (introRunning) return;
-    if (!replay && (location.hash || readFlag(introKey))) {
+    if (!replay && (location.hash || portfolioStorage.hasSeen("intro"))) {
       revealContent(content);
       return;
     }
@@ -83,7 +66,7 @@ const portfolioMotion = (() => {
     chapterButton.hidden = true;
     inner.inert = false;
     introOptions.inert = false;
-    next.inert = false;
+    next.hidden = false;
     next.classList.remove("is-faint");
     name.setAttribute("aria-hidden", "true");
     bio.inert = true;
@@ -94,7 +77,7 @@ const portfolioMotion = (() => {
     function finish(focus = false) {
       if (finished) return;
       finished = true;
-      writeFlag(introKey);
+      portfolioStorage.markSeen("intro");
       controller.abort();
       introRunning = false;
       leaveIntro = undefined;
@@ -164,5 +147,5 @@ const portfolioMotion = (() => {
     document.dispatchEvent(new Event("portfolio:intro"));
   }
 
-  return { start, readFlag, writeFlag, exit: () => leaveIntro?.() };
+  return { start, exit: () => leaveIntro?.() };
 })();

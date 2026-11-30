@@ -82,6 +82,8 @@
   position: fixed;
   z-index: 10;
   inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(.8rem, env(safe-area-inset-right))
     env(safe-area-inset-bottom) max(.8rem, env(safe-area-inset-left));
   opacity: 1;
@@ -111,6 +113,7 @@
 
 .intro-inner {
   position: relative;
+  grid-area: 1 / 1 / 3 / 2;
   width: min(100%, 66rem);
   height: 100%;
   margin-inline: auto;
@@ -177,12 +180,28 @@
   cursor: pointer;
 }
 
+.intro-scenes {
+  grid-area: 1 / 1;
+}
+
+.intro-actions {
+  grid-area: 2 / 1;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  padding-block-end: .35rem;
+  pointer-events: none;
+}
+
+.intro-actions > * {
+  pointer-events: auto;
+}
+
 .intro-next {
-  position: absolute;
-  bottom: max(2.25rem, 12%);
-  left: 50%;
   width: max-content;
   max-width: 95%;
+  margin-block-end: clamp(0rem, calc(12svh - 3.25rem), 3.1rem);
   padding: .65rem .85rem;
   border: 0;
   border-radius: .5rem;
@@ -193,7 +212,6 @@
   text-align: center;
   white-space: normal;
   opacity: var(--intro-hint-opacity, 1);
-  transform: translateX(-50%);
   cursor: pointer;
 }
 
@@ -201,8 +219,17 @@
   animation: scroll-prompt 1.9s ease-in-out infinite;
 }
 
-.intro-next:focus-visible:not([inert]) {
+.intro-next:focus-visible {
   opacity: 1;
+}
+
+.intro-legal {
+  justify-content: center;
+  padding-inline: .9rem;
+  border-radius: 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .84rem;
 }
 
 @keyframes scroll-prompt {
@@ -214,7 +241,7 @@
   background: radial-gradient(ellipse at center, var(--glass-intro-shade), transparent 73%);
 }
 
-[data-glass="on"] .intro-inner :is(h2, .intro-name, .about-copy, .intro-next) {
+[data-glass="on"] .intro-stage :is(.intro-heading h2, .intro-name, .intro-about .about-copy, .intro-next) {
   color: var(--glass-intro-ink);
   text-shadow: 0 1px 8px var(--glass-intro-shadow), 0 2px 28px var(--glass-intro-shadow);
 }
