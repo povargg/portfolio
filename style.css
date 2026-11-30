@@ -1252,17 +1252,22 @@ figcaption {
   font-size: min(clamp(1.9rem, 3.45vw, 2.75rem), clamp(1.15rem, 13cqi, 2.75rem));
 }
 
-.background-panel h3 {
+.background-panel h3, .experience-project h4, .experience-report h4 {
   font-size: clamp(1.05rem, 2vw, 1.2rem);
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.background-panel .internship-period {
+  margin: 0.35rem 0 0.9rem;
+  font: 400 0.85rem / 1.5 var(--mono);
 }
 
 .experience-projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
-  margin-top: 1.4rem;
+  margin-top: 1rem;
 }
 
 .experience-project {
@@ -1300,11 +1305,6 @@ figcaption {
   margin-top: 0;
 }
 
-.experience-project-copy time {
-  color: var(--muted);
-  font: 400 0.85rem / 1.4 var(--mono);
-}
-
 .experience-site-link {
   margin-top: auto;
   padding-top: 0.2rem;
@@ -1312,7 +1312,63 @@ figcaption {
 
 .experience-project--archived {
   grid-template-rows: auto;
-  margin-top: 1rem;
+  margin-top: 1.4rem;
+}
+
+.background-panel .experience-wrap-up {
+  margin-top: 1.15rem;
+}
+
+.experience-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.25rem);
+  margin-top: 1.35rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.experience-report:is(:hover, :focus-visible) {
+  border-color: var(--link);
+}
+
+.experience-report-preview {
+  flex: 1 1 10.5rem;
+  border-radius: 0.65rem;
+  padding: 0.65rem;
+  background: var(--surface);
+}
+
+.experience-report-preview img {
+  display: block;
+  width: min(100%, 16rem);
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+}
+
+.experience-report-copy {
+  flex: 1.35 1 14rem;
+  min-width: 0;
+}
+
+.experience-report-copy .eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.experience-report-action {
+  margin-top: 0.35rem;
+}
+
+.experience-report:hover .experience-report-action {
+  text-decoration: underline;
 }
 
 .site-footer {
