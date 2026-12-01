@@ -198,6 +198,7 @@ portfolioTranslations.en = {
   wolke7Description: "This beauty studio in Schwedt an der Oder had a very outdated website and an infected WordPress installation. After successfully cleaning it up and installing a fresh copy of WordPress, I was able to rebuild the whole site. I gave it a new design with a colour palette that suited the studio, animated elements and improved navigation.",
   educationUkraine: "Education in Ukraine",
   educationGermany: "Education in Germany",
+  school16Title: "M. O. Kyrylenko Lyceum-Gymnasium No. 16 for Natural Sciences and Mathematics of the Bila Tserkva City Council, Kyiv Oblast",
   school16Description: "I attended grades 1 through 10 here.",
   school16Gallery: "Photos of the grounds at Lyceum and Gymnasium No. 16",
   school16Courtyard: "Path and benches on the school grounds",

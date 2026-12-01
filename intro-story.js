@@ -28,6 +28,7 @@ const portfolioIntroStory = (() => {
     }
     const scene = document.createElement("div");
     scene.className = "intro-scene-card";
+    scene.tabIndex = 0;
     scene.hidden = true;
     scene.inert = true;
     scene.append(clone);
@@ -46,14 +47,21 @@ const portfolioIntroStory = (() => {
     const complete = copyText.querySelector("[data-i18n=aboutBio]");
     const typewriter = document.createElement("div");
     typewriter.className = "intro-typewriter";
+    typewriter.id = "intro-biography";
     complete.className = "intro-type-measure";
     const typed = document.createElement("p");
     typed.className = "intro-typed";
     typed.setAttribute("aria-hidden", "true");
     complete.replaceWith(typewriter);
     typewriter.append(complete, typed);
-    copyText.tabIndex = 0;
-    bio.append(copy, content.querySelector(".skills-ribbon").cloneNode(true));
+
+    const biographyToggle = document.createElement("button");
+    biographyToggle.type = "button";
+    biographyToggle.className = "intro-bio-toggle";
+    biographyToggle.setAttribute("aria-controls", typewriter.id);
+    biographyToggle.innerHTML = '<span data-i18n="readMore">Weiterlesen</span><span data-i18n="readLess" hidden>Weniger anzeigen</span>';
+    copyText.append(biographyToggle);
+    bio.append(copy);
 
     const mainSections = [...content.querySelectorAll("main > section:not(#ueber-mich)")];
     const sections = mainSections.flatMap((section) => section.id === "projekte"
@@ -64,7 +72,7 @@ const portfolioIntroStory = (() => {
     const end = sceneStart + (scenes.length + .63) * sceneLength;
     intro.style.setProperty("--intro-length", (1 + end + .16) * 100 + "svh");
 
-    return { typed, complete, scenes, end, portrait, originalPortrait: about.querySelector(".portrait-reveal") };
+    return { typed, complete, typewriter, biographyToggle, scenes, end, portrait, originalPortrait: about.querySelector(".portrait-reveal") };
   }
 
   function play(intro, story, reducedMotion, finish, signal) {
@@ -75,7 +83,7 @@ const portfolioIntroStory = (() => {
     const name = intro.querySelector(".intro-name");
     const next = intro.querySelector(".intro-next");
     const chapterButton = intro.querySelector(".intro-step");
-    const { typed, complete, scenes, end } = story;
+    const { typed, complete, typewriter, biographyToggle, scenes, end } = story;
     let frame;
     let typingAt;
     let text = "";
@@ -88,6 +96,19 @@ const portfolioIntroStory = (() => {
     let previousTime;
 
     signal.addEventListener("abort", () => cancelAnimationFrame(frame), { once: true });
+
+    function setBiographyExpanded(expanded) {
+      biographyToggle.setAttribute("aria-expanded", String(expanded));
+      biographyToggle.firstElementChild.hidden = expanded;
+      biographyToggle.lastElementChild.hidden = !expanded;
+      typewriter.tabIndex = expanded ? 0 : -1;
+      typewriter.scrollTop = 0;
+    }
+
+    setBiographyExpanded(false);
+    biographyToggle.addEventListener("click", () => {
+      setBiographyExpanded(biographyToggle.getAttribute("aria-expanded") === "false");
+    }, { signal });
 
     function setScenePosition(index) {
       if (index === lastIndex) return;

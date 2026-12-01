@@ -1296,7 +1296,7 @@ figcaption {
   font: 400 0.85rem / 1.5 var(--mono);
 }
 
-.feature .eyebrow {
+.feature .eyebrow, .internship-report .eyebrow {
   font-family: "Departure Mono", var(--mono);
   font-weight: 400;
 }

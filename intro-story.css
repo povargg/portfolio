@@ -1,5 +1,9 @@
 .intro-typewriter {
   position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: clip;
+  mask-image: linear-gradient(black calc(100% - 1em), transparent);
 }
 
 .intro-type-measure {
@@ -12,6 +16,26 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+}
+
+.intro-about .about-row:has(.intro-bio-toggle[aria-expanded="true"]) {
+  block-size: 100%;
+}
+
+.about-copy:has(.intro-bio-toggle[aria-expanded="true"]) .intro-typewriter {
+  overflow: auto;
+  overscroll-behavior: contain;
+  mask-image: none;
+}
+
+.about-copy:has(.intro-bio-toggle[aria-expanded="true"]) .intro-type-measure {
+  color: inherit;
+  text-shadow: inherit;
+  user-select: auto;
+}
+
+.about-copy:has(.intro-bio-toggle[aria-expanded="true"]) .intro-typed {
+  display: none;
 }
 
 .intro-typed.is-typing::after {
@@ -44,7 +68,6 @@
   margin-inline: auto;
   padding: clamp(.9rem, 3.8vw, 3rem);
   overflow: auto;
-  scrollbar-width: thin;
   border: 1px solid var(--line);
   border-radius: clamp(1.15rem, 3vw, 2rem);
   background: var(--surface);
@@ -56,6 +79,19 @@
 
 .intro-scene-card:not([inert]) {
   pointer-events: auto;
+}
+
+:is(.welcome-intro, .welcome-intro *, .intro-active dialog, .intro-active dialog *) {
+  scrollbar-width: none;
+}
+
+:is(.welcome-intro, .welcome-intro *, .intro-active dialog, .intro-active dialog *)::-webkit-scrollbar {
+  display: none;
+}
+
+:is(.intro-scene-card, .intro-typewriter):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 .intro-scene-card > :is(.feature, .page-section, .background-panel, .site-footer) {
@@ -73,7 +109,7 @@
   color: var(--footer-ink);
 }
 
-.intro-step {
+.intro-step, .intro-bio-toggle {
   min-height: 2.55rem;
   padding: .38rem 1.2rem;
   border: 1px solid var(--line);
@@ -84,6 +120,12 @@
   font-size: .9rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.intro-bio-toggle {
+  align-self: flex-start;
+  max-inline-size: 100%;
+  padding-inline: .8rem;
 }
 
 .intro-name {
@@ -101,6 +143,7 @@
 }
 
 .intro-about {
+  --intro-portrait-size: min(clamp(8rem, 29vw, 17rem), 36svh);
   position: absolute;
   top: 29%;
   inset-inline: max(.15rem, 3vw);
@@ -108,7 +151,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.65rem;
   padding: 0.15rem;
   opacity: var(--intro-bio-opacity, 0);
   transform: translateY(var(--intro-bio-rise, 1.55rem));
@@ -118,6 +160,8 @@
 .intro-about .about-row {
   display: flex;
   width: 100%;
+  block-size: var(--intro-portrait-size);
+  max-block-size: 100%;
   min-height: 0;
   align-items: flex-start;
   gap: clamp(.8rem, 3vw, 2.4rem);
@@ -125,26 +169,16 @@
 }
 
 .intro-about .about-copy {
+  display: flex;
+  flex-direction: column;
   align-self: stretch;
+  gap: .35rem;
   min-width: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-
-.intro-about .skills-ribbon {
-  flex: none;
-  margin: 0;
-}
-
-.intro-about .ribbon-group {
-  --ribbon-gap: clamp(1.05rem, 3vw, 2.6rem);
-  padding-block: 0.45rem;
-  font-size: clamp(0.85rem, 2.4vw, 1.14rem);
 }
 
 .intro-about .portrait-reveal {
-  --portrait-size: min(clamp(8rem, 29vw, 17rem), 36svh);
+  --portrait-size: var(--intro-portrait-size);
+  max-block-size: 100%;
   margin: 0;
 }
 

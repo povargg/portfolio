@@ -18,7 +18,7 @@ const portfolioPreferences = (() => {
   function normalize(values) {
     return {
       palette: palettes.includes(values?.palette) ? values.palette : "gruvbox",
-      mode: ["system", "light", "dark"].includes(values?.mode) ? values.mode : "light",
+      mode: ["system", "light", "dark"].includes(values?.mode) ? values.mode : "system",
       language: languages.includes(values?.language) ? values.language : browserLanguage,
       glass: values?.glass !== false,
       sectionIndicator: values?.sectionIndicator === true,
