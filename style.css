@@ -655,7 +655,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   padding-top: 1.5rem;
 }
 
-.project-shortcuts a, .project-shortcuts button {
+.project-shortcuts a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -676,13 +676,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   transform: scale(1.05);
   border-color: var(--ink);
   background: var(--surface);
-}
-
-.project-shortcuts button:disabled {
-  border-color: var(--hairline);
-  background: var(--surface-raised);
-  color: var(--muted);
-  cursor: not-allowed;
 }
 
 .page-section {
@@ -999,6 +992,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 .effect-gallery .image-preview, .slide-gallery .image-preview {
   position: relative;
+  background-color: var(--slide-background, var(--surface-raised));
 }
 
 .effect-gallery .image-preview {
@@ -1011,6 +1005,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   width: 100%;
   height: 100%;
   object-fit: contain;
+  background-color: var(--slide-background, transparent);
 }
 
 .gallery-stage {
@@ -1020,7 +1015,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 .slide-gallery .image-preview {
   aspect-ratio: 3440 / 1417;
-  background: #101321;
   touch-action: pan-y pinch-zoom;
 }
 

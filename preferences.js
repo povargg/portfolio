@@ -23,7 +23,7 @@ const portfolioPreferences = (() => {
       glass: values?.glass !== false,
       sectionIndicator: values?.sectionIndicator === true,
       stickyNavigation: values?.stickyNavigation === true,
-      transparency: percent(values?.transparency, 200),
+      transparency: Number.isFinite(values?.transparency) ? percent(values.transparency, 200) : undefined,
       refraction: percent(values?.refraction, 200),
       distortion: percent(values?.distortion, 200),
       dispersion: percent(values?.dispersion, 200),
@@ -51,7 +51,7 @@ const portfolioPreferences = (() => {
       ...values,
       colorMode,
       transparencyMax,
-      transparency: Math.min(values.transparency, transparencyMax),
+      transparency: Math.min(values.transparency ?? transparencyMax, transparencyMax),
     };
   }
 

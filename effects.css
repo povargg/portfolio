@@ -407,6 +407,7 @@
   max-height: calc(91svh - 2.7rem);
   border-radius: .75rem;
   object-fit: contain;
+  background-color: var(--slide-background, transparent);
 }
 
 .image-view figcaption {
@@ -463,7 +464,6 @@
   height: auto;
   max-width: none;
   max-height: min(81svh, 60rem);
-  background: #101321;
 }
 
 .image-dialog.is-slideshow figcaption {

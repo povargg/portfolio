@@ -59,6 +59,7 @@ const portfolioGallery = (() => {
       const name = label(index);
       return {
         file: slides[index].dataset.slide,
+        background: slides[index].dataset.slideColor,
         alt: name,
         position: (index + 1) + " / " + slides.length,
       };
@@ -89,6 +90,7 @@ const portfolioGallery = (() => {
       next.width = next.naturalWidth;
       next.height = next.naturalHeight;
       next.dataset.image = slides[index].dataset.slide;
+      next.style.setProperty("--slide-background", slides[index].dataset.slideColor ?? "");
       image = next;
       displayed = index;
       preview.append(next);
@@ -245,7 +247,7 @@ const portfolioGallery = (() => {
 
     async function show(index, thumbnail, initial = false) {
       const version = ++frame;
-      const { file } = describe(index);
+      const { file, background } = describe(index);
       const current = () => version === frame && !closing;
       const fetchOriginal = () => portfolioMedia.image(file, "full").then(({ element }) => element).catch(() => null);
       let original = initial ? fetchOriginal() : undefined;
@@ -267,6 +269,7 @@ const portfolioGallery = (() => {
       }
       image.width = next.naturalWidth;
       image.height = next.naturalHeight;
+      image.style.setProperty("--slide-background", background ?? "");
       image.src = next.currentSrc || next.src;
       displayed = index;
       updateCaption();
