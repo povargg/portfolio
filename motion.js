@@ -1,6 +1,5 @@
 const portfolioMotion = (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const compactScreen = matchMedia("(max-width: 42rem), (max-height: 34rem) and (pointer: coarse)");
   const intro = document.querySelector(".welcome-intro");
   const stage = intro.querySelector(".intro-stage");
   const inner = intro.querySelector(".intro-inner");
@@ -40,7 +39,6 @@ const portfolioMotion = (() => {
       revealContent(content);
       return;
     }
-    const compact = compactScreen.matches;
     let activeStory;
 
     const root = document.documentElement;
@@ -57,8 +55,7 @@ const portfolioMotion = (() => {
     if (replay && location.hash) history.replaceState(history.state, "", location.pathname + location.search);
     introRunning = true;
     clearTimeout(hideTimer);
-    intro.classList.remove("is-leaving");
-    intro.classList.toggle("is-compact", compact);
+    intro.classList.remove("is-leaving", "is-compact");
     intro.inert = false;
     intro.hidden = false;
     stage.removeAttribute("style");
@@ -119,31 +116,23 @@ const portfolioMotion = (() => {
       onScroll();
     }
 
-    if (compact) {
-      startCompact();
-    } else {
-      next.disabled = true;
-      Promise.all([
-        portfolioMedia.loadScript("intro-story.js"),
-        portfolioMedia.loadStylesheet("intro-story.css"),
-      ]).then(() => {
-        if (finished) return;
-        if (compactScreen.matches) {
-          startCompact();
-          return;
-        }
-        next.disabled = false;
-        if (replay && document.activeElement === document.body) next.focus({ preventScroll: true });
-        if (!story) {
-          story = portfolioIntroStory.prepare(intro, content);
-          document.dispatchEvent(new CustomEvent("portfolio:intro-content", { detail: intro }));
-        }
-        activeStory = story;
-        story.portrait.open = false;
-        story.typed.textContent = "";
-        portfolioIntroStory.play(intro, story, reducedMotion, finish, signal);
-      }).catch(() => { if (!finished) startCompact(); });
-    }
+    next.disabled = true;
+    Promise.all([
+      portfolioMedia.loadScript("intro-story.js"),
+      portfolioMedia.loadStylesheet("intro-story.css"),
+    ]).then(() => {
+      if (finished) return;
+      next.disabled = false;
+      if (replay && document.activeElement === document.body) next.focus({ preventScroll: true });
+      if (!story) {
+        story = portfolioIntroStory.prepare(intro, content);
+        document.dispatchEvent(new CustomEvent("portfolio:intro-content", { detail: intro }));
+      }
+      activeStory = story;
+      story.portrait.open = false;
+      story.typed.textContent = "";
+      portfolioIntroStory.play(intro, story, reducedMotion, finish, signal);
+    }).catch(() => { if (!finished) startCompact(); });
     document.dispatchEvent(new Event("portfolio:intro"));
   }
 

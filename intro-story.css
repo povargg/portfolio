@@ -96,13 +96,20 @@
   transform: translateY(var(--intro-name-rise, 1.4rem));
 }
 
+.welcome-intro:not(.is-compact) .intro-inner {
+  grid-area: 1 / 1;
+}
+
 .intro-about {
   position: absolute;
   top: 29%;
   inset-inline: max(.15rem, 3vw);
   bottom: 7%;
-  display: grid;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.15rem;
   opacity: var(--intro-bio-opacity, 0);
   transform: translateY(var(--intro-bio-rise, 1.55rem));
   filter: blur(var(--intro-bio-blur, 9px));
@@ -111,8 +118,29 @@
 .intro-about .about-row {
   display: flex;
   width: 100%;
+  min-height: 0;
+  align-items: flex-start;
   gap: clamp(.8rem, 3vw, 2.4rem);
   margin: 0 auto;
+}
+
+.intro-about .about-copy {
+  align-self: stretch;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.intro-about .skills-ribbon {
+  flex: none;
+  margin: 0;
+}
+
+.intro-about .ribbon-group {
+  --ribbon-gap: clamp(1.05rem, 3vw, 2.6rem);
+  padding-block: 0.45rem;
+  font-size: clamp(0.85rem, 2.4vw, 1.14rem);
 }
 
 .intro-about .portrait-reveal {

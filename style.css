@@ -67,6 +67,13 @@
 }
 
 @font-face {
+  font-family: "Departure Mono";
+  src: url("assets/departure-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Material Symbols Rounded";
   src: url("assets/material-symbols-rounded.woff2") format("woff2");
   font-weight: 500;
@@ -1180,7 +1187,7 @@ figcaption {
   margin-top: 0;
 }
 
-.dotfiles-grid, .background-grid {
+.dotfiles-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
@@ -1257,12 +1264,6 @@ figcaption {
   margin-top: 0.5rem;
 }
 
-.background-grid {
-  margin: 2rem auto;
-  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  align-items: start;
-}
-
 .background-panel {
   padding: var(--panel-padding);
   background: var(--surface);
@@ -1293,6 +1294,89 @@ figcaption {
 .background-panel .internship-period {
   margin: 0.35rem 0 0.9rem;
   font: 400 0.85rem / 1.5 var(--mono);
+}
+
+.feature .eyebrow {
+  font-family: "Departure Mono", var(--mono);
+  font-weight: 400;
+}
+
+.education-group {
+  display: grid;
+  gap: 0.9rem;
+  margin-block-start: 1.65rem;
+}
+
+.education-group > h3 {
+  color: var(--heading);
+  font-size: clamp(1.14rem, 2.5vw, 1.55rem);
+}
+
+.education-entry {
+  display: grid;
+  gap: 0.55rem;
+  align-items: start;
+  justify-items: start;
+  min-width: 0;
+  padding: clamp(0.9rem, 2.5vw, 1.55rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: var(--surface-raised);
+}
+
+.education-entry--with-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.education-entry-copy {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  min-width: 0;
+}
+
+.education-entry p, .education-group > p {
+  margin: 0;
+}
+
+.education-entry h4, .education-certificate h5 {
+  color: var(--heading);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  overflow-wrap: anywhere;
+}
+
+.education-period {
+  font: 400 0.85rem / 1.4 "Departure Mono", var(--mono);
+  color: var(--link);
+}
+
+.education-certificate {
+  width: 100%;
+}
+
+.education-certificate .experience-report-preview {
+  flex: 0 1 11rem;
+}
+
+.school-gallery {
+  width: 100%;
+  min-width: 0;
+}
+
+.school-gallery .image-preview {
+  aspect-ratio: 5 / 3;
+}
+
+.legal-page .source-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 0.5rem;
+  padding-inline-start: 1.3rem;
+}
+
+#erfahrung > .project-description {
+  max-width: 70ch;
 }
 
 .experience-projects {
@@ -1555,7 +1639,7 @@ figcaption {
     margin: 0 auto 1rem;
   }
 
-  .dotfiles-grid, .background-grid {
+  .dotfiles-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -42,22 +42,24 @@ const portfolioIntroStory = (() => {
     const portrait = copy.querySelector(".portrait-reveal");
     portrait.querySelector(".portrait-model")?.remove();
     portrait.classList.remove("has-portrait-roll", "roll-closed");
-    const complete = bio.querySelector("template").content.firstElementChild.cloneNode(true);
+    const copyText = copy.querySelector(".about-copy");
+    const complete = copyText.querySelector("[data-i18n=aboutBio]");
     const typewriter = document.createElement("div");
     typewriter.className = "intro-typewriter";
     complete.className = "intro-type-measure";
     const typed = document.createElement("p");
     typed.className = "intro-typed";
     typed.setAttribute("aria-hidden", "true");
+    complete.replaceWith(typewriter);
     typewriter.append(complete, typed);
-    copy.querySelector(".about-copy").replaceChildren(typewriter);
-    bio.append(copy);
+    copyText.tabIndex = 0;
+    bio.append(copy, content.querySelector(".skills-ribbon").cloneNode(true));
 
-    const scenes = [
-      "ultimate-desktop-effects", "povardock", "chromatical-awakening", "linux-dotfiles",
-      "portfolio-webseite", "skills", "erfahrung", "bildung", "kontakt",
-    ]
-      .map((id) => cloneScene(document.getElementById(id)));
+    const mainSections = [...content.querySelectorAll("main > section:not(#ueber-mich)")];
+    const sections = mainSections.flatMap((section) => section.id === "projekte"
+      ? [...section.querySelectorAll(".project-list > article")]
+      : [section]);
+    const scenes = [...sections, content.querySelector("#kontakt")].map(cloneScene);
     stage.querySelector(".intro-scenes").append(...scenes);
     const end = sceneStart + (scenes.length + .63) * sceneLength;
     intro.style.setProperty("--intro-length", (1 + end + .16) * 100 + "svh");

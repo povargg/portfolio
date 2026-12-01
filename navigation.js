@@ -2,7 +2,6 @@ function createPortfolioNavigation(navigation, header, { closeMenu, mobileNaviga
   const links = [...navigation.querySelectorAll("a")];
   const sections = new Map(links.map((link) => [document.getElementById(link.hash.slice(1)), link]));
   const root = document.documentElement;
-  const background = document.querySelector(".background-grid");
   let current;
   let preferred;
   let frame;
@@ -70,10 +69,7 @@ function createPortfolioNavigation(navigation, header, { closeMenu, mobileNaviga
     const targetTop = atEnd || pastLine.length
       ? Math.max(...(atEnd ? locations : pastLine).map(({ rect }) => rect.top))
       : Math.min(...locations.map(({ rect }) => rect.top));
-    // The last two panels can share the same vertical position on wide screens.
-    const sharedRow = locations.filter(({ rect }) => Math.abs(rect.top - targetTop) < 2);
-    const active = sharedRow.find(({ section }) => section === preferred)?.section ?? sharedRow[0].section;
-    setActive(active);
+    setActive(locations.find(({ rect }) => rect.top === targetTop).section);
   }
 
   function queue() {
@@ -85,12 +81,6 @@ function createPortfolioNavigation(navigation, header, { closeMenu, mobileNaviga
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (navigate(link.hash, event.detail === 0)) event.preventDefault();
   });
-  function preferPanel(event) {
-    preferred = event.target.closest(".background-panel");
-    queue();
-  }
-  background.addEventListener("focusin", preferPanel);
-  background.addEventListener("pointerdown", preferPanel, { passive: true });
   window.addEventListener("scroll", queue, { passive: true });
   window.addEventListener("resize", queue);
   window.addEventListener("hashchange", preferHash);
