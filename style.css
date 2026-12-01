@@ -88,7 +88,7 @@
   --panel-padding: clamp(1.2rem, 4vw, 3rem);
 }
 
-:root:lang(ru) {
+:root:is(:lang(ru), :lang(uk)) {
   --body-font: Rubik, "Segoe UI", system-ui, sans-serif;
   --display: Rubik, "Segoe UI", system-ui, sans-serif;
   --display-weight: 900;
@@ -1275,7 +1275,7 @@ figcaption {
   hyphens: auto;
 }
 
-:lang(ru) .background-panel--education h2 {
+:is(:lang(ru), :lang(uk)) .background-panel--education h2 {
   font-size: min(clamp(1.9rem, 3.45vw, 2.75rem), clamp(1.15rem, 13cqi, 2.75rem));
 }
 

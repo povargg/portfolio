@@ -4,7 +4,7 @@ const portfolioPreferences = (() => {
     "gruvbox", "tokyo-night", "everforest", "nord", "catppuccin",
     "dracula", "one-dark", "solarized", "rose-pine",
   ];
-  const languages = ["de", "en", "ru"];
+  const languages = ["de", "en", "ru", "uk"];
   const browserLanguage = navigator.languages
     .map((locale) => locale.split("-")[0].toLowerCase())
     .find((language) => languages.includes(language)) ?? "de";

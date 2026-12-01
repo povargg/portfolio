@@ -1,5 +1,6 @@
 const portfolioMotion = (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const shortWelcome = matchMedia("(pointer: coarse) and (max-width: 40rem), (pointer: coarse) and (max-height: 30rem)");
   const intro = document.querySelector(".welcome-intro");
   const stage = intro.querySelector(".intro-stage");
   const inner = intro.querySelector(".intro-inner");
@@ -126,12 +127,18 @@ const portfolioMotion = (() => {
       if (replay && document.activeElement === document.body) next.focus({ preventScroll: true });
       if (!story) {
         story = portfolioIntroStory.prepare(intro, content);
-        document.dispatchEvent(new CustomEvent("portfolio:intro-content", { detail: intro }));
+        document.dispatchEvent(new CustomEvent("portfolio:intro-content", { detail: bio }));
+      }
+      const short = shortWelcome.matches;
+      if (!short && !story.scenes.length) {
+        const scenes = intro.querySelector(".intro-scenes");
+        story.scenes = portfolioIntroStory.prepareScenes(scenes, content);
+        document.dispatchEvent(new CustomEvent("portfolio:intro-content", { detail: scenes }));
       }
       activeStory = story;
       story.portrait.open = false;
       story.typed.textContent = "";
-      portfolioIntroStory.play(intro, story, reducedMotion, finish, signal);
+      portfolioIntroStory.play(intro, story, reducedMotion, finish, signal, short);
     }).catch(() => { if (!finished) startCompact(); });
     document.dispatchEvent(new Event("portfolio:intro"));
   }

@@ -422,14 +422,13 @@
   }
   bindCards(document);
   portfolioMedia.watchPortrait(document);
-  document.addEventListener("portfolio:intro-content", ({ detail: intro }) => {
-    const scenes = intro.querySelector(".intro-scenes");
-    portfolioLocale.bind(intro.querySelector(".intro-about"));
-    portfolioLocale.bind(scenes);
-    translateGalleries.push(portfolioGallery.mount(scenes));
-    bindCards(scenes);
-    portfolioMedia.watchPortrait(intro);
-    portfolioMedia.watchPreviews(intro);
+  document.addEventListener("portfolio:intro-content", ({ detail: scope }) => {
+    portfolioLocale.bind(scope);
+    if (scope.classList.contains("intro-scenes")) {
+      translateGalleries.push(portfolioGallery.mount(scope));
+      bindCards(scope);
+      portfolioMedia.watchPreviews(scope);
+    } else portfolioMedia.watchPortrait(scope);
   });
 
   renderPreferences();

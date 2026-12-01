@@ -36,7 +36,6 @@ const portfolioIntroStory = (() => {
   }
 
   function prepare(intro, content) {
-    const stage = intro.querySelector(".intro-stage");
     const bio = intro.querySelector(".intro-about");
     const about = content.querySelector(".about-row");
     const copy = about.cloneNode(true);
@@ -63,19 +62,20 @@ const portfolioIntroStory = (() => {
     copyText.append(biographyToggle);
     bio.append(copy);
 
+    return { typed, complete, typewriter, biographyToggle, scenes: [], portrait, originalPortrait: about.querySelector(".portrait-reveal") };
+  }
+
+  function prepareScenes(container, content) {
     const mainSections = [...content.querySelectorAll("main > section:not(#ueber-mich)")];
     const sections = mainSections.flatMap((section) => section.id === "projekte"
       ? [...section.querySelectorAll(".project-list > article")]
       : [section]);
     const scenes = [...sections, content.querySelector("#kontakt")].map(cloneScene);
-    stage.querySelector(".intro-scenes").append(...scenes);
-    const end = sceneStart + (scenes.length + .63) * sceneLength;
-    intro.style.setProperty("--intro-length", (1 + end + .16) * 100 + "svh");
-
-    return { typed, complete, typewriter, biographyToggle, scenes, end, portrait, originalPortrait: about.querySelector(".portrait-reveal") };
+    container.append(...scenes);
+    return scenes;
   }
 
-  function play(intro, story, reducedMotion, finish, signal) {
+  function play(intro, story, reducedMotion, finish, signal, short) {
     const stage = intro.querySelector(".intro-stage");
     const inner = intro.querySelector(".intro-inner");
     const introOptions = intro.querySelector(".intro-options");
@@ -83,7 +83,11 @@ const portfolioIntroStory = (() => {
     const name = intro.querySelector(".intro-name");
     const next = intro.querySelector(".intro-next");
     const chapterButton = intro.querySelector(".intro-step");
-    const { typed, complete, typewriter, biographyToggle, scenes, end } = story;
+    const { typed, complete, typewriter, biographyToggle } = story;
+    const scenes = short ? [] : story.scenes;
+    const end = short ? sceneStart : sceneStart + (scenes.length + .63) * sceneLength;
+    intro.querySelector(".intro-scenes").hidden = short;
+    intro.style.setProperty("--intro-length", (1 + end + .16) * 100 + "svh");
     let frame;
     let typingAt;
     let text = "";
@@ -194,7 +198,7 @@ const portfolioIntroStory = (() => {
       const index = Math.min(scenes.length, reducedMotion.matches ? Math.round(chapter + transition) : chapter + transition);
       setScenePosition(index);
 
-      if (units >= end && shown >= scenes.length) {
+      if (units >= end && typedRatio === 1 && shown >= scenes.length) {
         finish(intro.contains(document.activeElement));
         return;
       }
@@ -230,5 +234,5 @@ const portfolioIntroStory = (() => {
     render(performance.now());
   }
 
-  return { prepare, play };
+  return { prepare, prepareScenes, play };
 })();
